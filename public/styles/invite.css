@@ -86,9 +86,10 @@ body.revealed .c-line:nth-child(8) { transition-delay: .24s; }
   -webkit-text-stroke: calc(var(--u) * .085) currentColor; }   /* the hairline script, firmed up so it reads easily */
 .c-parent { display: block; margin-top: calc(var(--u) * 1.1); font-family: "Cormorant Garamond", Georgia, serif;
   font-size: calc(var(--u) * 3.4); font-weight: 500; line-height: 1.2; color: var(--ink); }
+.c-parent[data-k="brideParent"] { transform: translateY(calc(var(--u) * -.5)); }
 .c-amp { font-size: calc(var(--u) * 3.7); font-weight: 500; line-height: 1; margin: calc(var(--u) * 1.6) 0 calc(var(--u) * .8); }
-.c-date { font-size: calc(var(--u) * 3.9); font-weight: 600; letter-spacing: .03em; margin-top: calc(var(--u) * 6.4); font-variant-numeric: oldstyle-nums; }
-.c-event { font-size: calc(var(--u) * 2.9); font-weight: 700; letter-spacing: .17em; text-transform: uppercase; margin-top: calc(var(--u) * 1.4); color: #2f2934; }
+.c-date { font-size: calc(var(--u) * 4.6); font-weight: 600; letter-spacing: .03em; margin-top: calc(var(--u) * 6.4); font-variant-numeric: oldstyle-nums; }
+.c-event { font-size: calc(var(--u) * 3.45); font-weight: 700; letter-spacing: .17em; text-transform: uppercase; margin-top: calc(var(--u) * 1.4); color: #2f2934; }
 .c-host { margin-top: calc(var(--u) * 4); font-size: calc(var(--u) * 3.9); font-weight: 600; line-height: 1.2; text-wrap: balance; }
 
 .scroll-hint { display: none; }           /* the reference card has no scroll arrow */
@@ -266,7 +267,17 @@ body { background: radial-gradient(ellipse at 50% 30%, #f9f4e9, #cbb798 85%) fix
   -webkit-text-stroke: 0;
 }
 .loc-venue, .cd-soon { font-size: calc(var(--u) * 5.6); line-height: 1.65; }
-.foot { font-size: calc(var(--u) * 4.4); line-height: 1.7; text-wrap: balance; }
+.foot { font-size: calc(var(--u) * 6.2); line-height: 1.35; text-wrap: balance; }
+.c-name [data-k="name1"] {
+  display: block;
+  width: calc(var(--u) * 64);
+  font-size: calc(var(--u) * 6.2);
+  word-spacing: -.085em;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%) scale(.94, 1.17);
+  white-space: nowrap;
+}
 .c-name {
   max-width: 100%;
   white-space: normal;

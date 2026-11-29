@@ -31,11 +31,8 @@ window.INVITE = {
     "Please join us for our Nikkah at Arena Hall inside Jacaranda Family Club.",
     "We look forward to spending the afternoon with you."
   ],
-  mapsUrl: "https://share.google/fbBdVTYk7TCEu4ayJ",
+  mapsDestination: "JFC Arena Hall, Jacaranda Family Club, Sector E, DHA Phase II, Islamabad, Pakistan",
   directionsLabel: "Get directions",
-
-  // The mix has its volume reduction and fades baked in for mobile playback.
-  music: "assets/invitation-music.mp3",
 
   // footer
   footer: "Kindly grace the occasion with your presence."

@@ -8,7 +8,8 @@
   $("#locText").innerHTML = (C.locationText || []).map(p => `<p>${p.replace(/[<>&]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]))}</p>`).join("");
   const dir = $("#dirBtn");
   dir.textContent = C.directionsLabel || "Get directions";
-  dir.href = C.mapsUrl || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(C.mapsQuery || C.venue || "");
+  dir.href = "https://www.google.com/maps/dir/?api=1&destination=" +
+    encodeURIComponent(C.mapsDestination || [C.venue, C.place].filter(Boolean).join(", "));
   $("#photo").src = C.photo || "assets/card/red-thread-reveal.webp";
 
   // ---------- card: glossy "mirror" centre panel (same arch as the embossed frame in assets/card/ivory-card.webp) ----------
@@ -70,18 +71,45 @@
   })();
 
   // ---------- music ----------
-  const audio = $("#music"), mBtn = $("#musicBtn");
-  if (C.music) {
-    audio.src = C.music;
-    audio.addEventListener("canplay", () => { mBtn.hidden = false; }, { once: true });
-    audio.addEventListener("error", () => { mBtn.hidden = true; });
+  const mBtn = $("#musicBtn"), AudioEngine = window.AudioContext || window.webkitAudioContext;
+  const melody = [293.66, 440, 369.99, 440, 329.63, 493.88, 392, 493.88, 349.23, 440, 392, 329.63, 293.66, 369.99, 440, 369.99];
+  let audioCtx, master, beat, step = 0, musicOn = false, musicChoice = false, revision = 0;
+  function chime() {
+    if (!musicOn || document.hidden || audioCtx.state !== "running") return;
+    const t = audioCtx.currentTime, f = melody[step % melody.length];
+    function tone(type, frequency, peak, duration) {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type; o.frequency.value = frequency;
+      g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + .03);
+      g.gain.exponentialRampToValueAtTime(.0001, t + duration);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + duration + .05);
+      o.onended = () => { o.disconnect(); g.disconnect(); };
+    }
+    tone("sine", f, .16, 1.8);
+    if (step % 4 === 0) tone("triangle", f / 2, .05, 2.1);
+    step++;
   }
-  const setMuted = m => { mBtn.classList.toggle("muted", m); };
-  setMuted(true);
-  mBtn.addEventListener("click", () => {
-    if (audio.paused) { audio.play().then(() => setMuted(false)).catch(() => {}); }
-    else { audio.pause(); setMuted(true); }
-  });
+  async function setMusic(on) {
+    const id = ++revision;
+    clearInterval(beat);
+    musicOn = Boolean(AudioEngine && on);
+    mBtn.classList.toggle("muted", !musicOn);
+    mBtn.setAttribute("aria-pressed", String(musicOn));
+    try {
+      if (!musicOn) { if (audioCtx) await audioCtx.suspend(); return; }
+      if (!audioCtx) {
+        audioCtx = new AudioEngine(); master = audioCtx.createGain();
+        master.gain.value = .15; master.connect(audioCtx.destination);
+      }
+      await audioCtx.resume();
+      if (id !== revision) return;
+      chime(); beat = setInterval(chime, 520);
+    } catch { if (id === revision && musicOn) setMusic(false); }
+  }
+  mBtn.hidden = !AudioEngine;
+  setMusic(false);
+  mBtn.addEventListener("click", () => { musicChoice = true; setMusic(!musicOn); });
 
   // ---------- opening sequence ----------
   const op = $("#opening");
@@ -260,7 +288,12 @@
   let started = false;
   async function openInvitation() {
     if (started) return; started = true;
-    if (audio.src) audio.play().then(() => setMuted(false)).catch(() => {});
+    if (!musicChoice) setMusic(true);
+    // Normal tabs require a user gesture. Do not delay the opening if fullscreen is denied.
+    if (matchMedia("(pointer: coarse) and (display-mode: browser)").matches &&
+        document.fullscreenEnabled && !document.fullscreenElement) {
+      document.documentElement.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+    }
     op.classList.add("open"); body.classList.add("opened");
     await wait(220);                           // (in the video the flap starts a beat after the tap)
     const lift = liftFlap().then(() => { flap.style.visibility = seal.style.visibility = "hidden"; });
