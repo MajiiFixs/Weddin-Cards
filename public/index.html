@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f0e3">
+<title>Muhammad Shaffan Ahsan &amp; Hanniya Minhaj | Nikkah</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muhammad Shaffan Ahsan &amp; Hanniya Minhaj | Nikkah Invitation">
+<meta property="og:description" content="22 December 2026 · Open the sealed envelope for the Nikkah invitation.">
+<meta property="og:image" content="/assets/envelope/invitation-preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An ivory envelope with a wax seal beside the couple's names and Nikkah date.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Monsieur+La+Doulaise&family=Pinyon+Script&family=Jost:wght@300;400&display=swap">
+<link rel="preload" as="image" href="assets/envelope/ivory-envelope-body.webp">
+<link rel="preload" as="image" href="assets/envelope/ivory-envelope-flap.webp">
+<link rel="preload" as="image" href="assets/envelope/seal.webp?v=2">
+
+
+
+
+<link rel="stylesheet" href="styles/invite.css">
+</head>
+<body class="locked">
+<div id="app">
+
+  <!-- ================= scrolling page ================= -->
+  <main id="page">
+    <!-- 1. the card -->
+    <section id="card" class="card-sec">
+      <div class="card-art">
+      <div class="card-sheen" aria-hidden="true"></div>
+      <div class="card-text">
+        <p class="c-line c-dua" lang="ar" dir="rtl" data-k="dua"></p>
+        <p class="c-line c-translation" data-k="translation"></p>
+        <p class="c-line c-name"><span data-k="name1"></span> <span class="c-parent" data-k="groomParent"></span></p>
+        <p class="c-line c-amp" data-k="joiner"></p>
+        <p class="c-line c-name"><span data-k="name2"></span> <span class="c-parent" data-k="brideParent"></span></p>
+        <p class="c-line c-date" data-k="dateText"></p>
+        <p class="c-line c-event" data-k="eventLine"></p>
+        <p class="c-line c-host" data-k="host"></p>
+      </div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- 2. countdown -->
+    <section id="countdown" class="cd-sec reveal">
+      <h2 class="cd-title" data-k="countdownTitle"></h2>
+      <div class="ticket">
+        <div class="cd-cell"><b id="cd-d">0</b><i>Days</i></div>
+        <div class="cd-cell"><b id="cd-h">0</b><i>Hours</i></div>
+        <div class="cd-cell"><b id="cd-m">0</b><i>Minutes</i></div>
+        <div class="cd-cell"><b id="cd-s">0</b><i>Seconds</i></div>
+      </div>
+      <p class="cd-soon" data-k="seeYouSoon"></p>
+    </section>
+
+    <!-- 3. scratch to reveal -->
+    <section id="pearl" class="pearl-sec">
+      <svg class="pearl-frame" id="pearlFrame" aria-hidden="true"></svg>
+      <div class="cameo reveal">
+        <img id="photo" alt="Two hands joined by a red thread, framed by sage leaves on ivory paper">
+        <canvas id="scratch"></canvas>
+      </div>
+    </section>
+
+    <!-- 4. location -->
+    <section id="location" class="loc-sec">
+      <h2 class="loc-title reveal" data-k="locationTitle"></h2>
+      <p class="loc-venue reveal" data-k="venue"></p>
+      <p class="loc-place reveal" data-k="place"></p>
+      <div class="loc-text reveal" id="locText"></div>
+      <svg class="loc-sketch reveal" viewBox="0 0 640 276" role="img" aria-labelledby="arenaTitle">
+        <title id="arenaTitle">JFC Arena Hall, with its sweeping oval canopy, curved glass facade and broad entrance steps</title>
+        <defs>
+          <pattern id="engrave" width="5" height="5" patternUnits="userSpaceOnUse">
+            <path d="M-1 1l2-2M0 5l5-5m-1 6 2-2" fill="none" stroke="#756048" stroke-width=".65"/>
+          </pattern>
+          <pattern id="ribs" width="8" height="16" patternUnits="userSpaceOnUse">
+            <path d="M2 0v16m1-16v16" stroke="#87755d" stroke-width=".7"/>
+          </pattern>
+          <clipPath id="glass"><path d="M116 94Q302 62 492 99v111q-189-8-376 0Z"/></clipPath>
+          <g id="shrub" fill="url(#engrave)" stroke="#786751" stroke-width="1">
+            <path d="M-16 0q-4-5 0-8-1-5 4-5 0-5 5-5 3-6 7-3 6-5 9 1 6-1 6 6 7 2 3 9l-2 5Z"/>
+            <path d="M-11-3l5-4m0-3 4-4m4 6 4-4m1 8 4-4" fill="none"/>
+          </g>
+        </defs>
+        <g fill="none" stroke="#695944" stroke-linejoin="round" stroke-linecap="round">
+          <!-- The recessed glazing follows a shallower arc than the cantilevered roof. -->
+          <path d="M28 89Q300 20 615 93q-5 23-128 46l-368-3Q50 119 28 89Z" fill="url(#engrave)" stroke-width="1.8"/>
+          <path d="M116 94Q302 62 492 99v111q-189-8-376 0Z" fill="#eee5d6" stroke-width="1.8"/>
+          <g clip-path="url(#glass)">
+            <path d="M108 102q183-33 395 6v14q-203-34-395-7Zm0 51q182-18 395 6v9q-206-22-395-6Z" fill="url(#engrave)"/>
+            <path d="M104 129q200-28 402 7m-403 20q185-25 401 4m-400 13q184-20 401 2" stroke-width="1.3"/>
+            <path d="M123 86v128m13-129v129m16-132v132m19-135v135m21-138v138m22-141v141m25-145v145m25-145v145m26-145v145m26-145v145m26-145v145m25-141v141m24-139v139m23-138v138m22-135v135m19-133v133m17-130v130m15-126v126" stroke-width="1.2"/>
+            <path d="m146 142 19-28m-14 29 12-18m61 21 28-44m-21 45 18-27m92 25 27-43m-20 42 11-17m77 21 20-30" stroke="#b6a58c"/>
+            <path d="M188 207v-35q61-6 125-5v38m-115 1v-27l24-2v29m8-1v-29l26-1v30m8 0v-30h28v30" stroke-width="2"/>
+          </g>
+          <path d="M190 54q93-49 199 0Z" fill="url(#engrave)" stroke-width="1.8"/>
+          <path d="M209 48q79-30 159-1m-74-14v-5" stroke-width="1"/>
+          <path d="M23 87C83 35 364 18 609 85q13 4 8 11-282-78-590 5Z" fill="#f1e8d7" stroke-width="2.1"/>
+          <path d="M27 96Q301 9 617 92l-6 12Q314 26 32 110Z" fill="url(#ribs)" stroke-width="1.5"/>
+          <path d="M31 102Q310 17 613 98m-579 9Q315 24 610 102" stroke-width=".9"/>
+          <g fill="#dfd2bb" stroke-width="1.6">
+            <path d="m62 107 8-2 16 104-5 1Zm71-19 8-2 13 122-6 1Zm176-16h9l-2 135h-7Zm160 15 9 2-16 119h-6Zm113 20 7 1-18 100h-6Z"/>
+          </g>
+          <path d="M147 209q81-5 171-3l4 3-180 3-12 6 202-4m-197 1 191-4m-223 14 376-7 10 4-383 9m1 0v4l385-9m-381 11-7 5 396-10m-396 10v4l400-10" stroke-width="1.4"/>
+          <g>
+            <use href="#shrub" transform="translate(52 215) scale(.72)"/><use href="#shrub" transform="translate(31 216) scale(.92)"/>
+            <use href="#shrub" transform="translate(366 214) scale(.55)"/><use href="#shrub" transform="translate(388 213) scale(.88)"/>
+            <use href="#shrub" transform="translate(408 214) scale(.58)"/><use href="#shrub" transform="translate(506 212)"/>
+            <use href="#shrub" transform="translate(532 212) scale(.65)"/><use href="#shrub" transform="translate(596 213) scale(.83)"/>
+          </g>
+          <path d="m4 217 66-1-3 18-61 2m1-16 61-1m-59 9 55-1m427-13 133 2m-134-2 2 12 125 9m-123-17 127 4" fill="url(#engrave)"/>
+          <path d="m44 248 47-1m70 8 43-1m-4-6 73-1m59 6 58-1m46-8 74-2m32 6 27 1" stroke="#b8a991"/>
+        </g>
+      </svg>
+      <a class="btn-dir reveal" id="dirBtn" target="_blank" rel="noopener"></a>
+      <p class="foot reveal" data-k="footer"></p>
+    </section>
+  </main>
+
+  <!-- ================= opening sequence (on top until it finishes) ================= -->
+  <div id="opening">
+    <!-- sheer organza wrap with the ribbon band and the bow (the embossed card shows through it) -->
+    <div class="cover-box" id="wrapBox">
+      <div class="wrap half left"><div class="org"></div></div>
+      <div class="band-half left"></div>
+      <div class="band-half right"></div>
+      <img class="bow" id="bowImg" src="assets/bow/bow-00.webp?v=2" alt="" draggable="false">
+    </div>
+    <!-- envelope (drawn at its true proportions; the screen shows a centred close-up of it) -->
+    <div class="cover-box" id="envStage">
+    <div class="env-box" id="envBox">
+      <div class="env-shadow"></div>
+      <div class="env-body"></div>
+      <div class="flap-shadow" id="flapShadow"></div>
+      <div class="flap" id="flap">
+        <div class="flap-face front"></div>
+        <div class="flap-face dim" id="flapDim"></div>
+        <div class="flap-face back"></div>
+      </div>
+      <p class="tap-hint" id="tapHint">Tap the seal to open</p>
+    </div>
+    <!-- the wax seal rides on the flap tip (kept outside the 3D box so it always stays on top) -->
+    <button class="seal" id="seal" aria-label="Open the invitation"></button>
+    </div>
+  </div>
+
+  <button class="music" id="musicBtn" aria-label="Music on or off" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="mute" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+  <audio id="music" loop preload="auto"></audio>
+</div>
+
+
+
+
+<script src="scripts/config.js"></script>
+<script src="scripts/invite.js"></script>
+</body>
+</html>
