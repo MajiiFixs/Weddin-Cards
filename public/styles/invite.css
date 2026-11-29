@@ -10,11 +10,12 @@
   /* width of the invitation column: never wider than the screen or 480px, and narrow enough that the
      whole card (900:1950) fits the window height; on phones it stays at least 86% of the width */
   /* the video's screen is 390:790, a little wider than the artwork: the column takes that shape (close-up) */
-  --col: min(100vw, 800px, calc(100svh * 390 / 790));
+  --view-h: 100vh;
+  --col: min(100vw, 800px, calc(var(--view-h) * 390 / 790));
   --u: calc(var(--col) / 100);
   /* the artwork (envelope, fabric, card) is always drawn at its true 900:1950 proportions and never stretched:
      wide enough to fill the column, and tall enough to fill the window (the screen shows a centred close-up) */
-  --aw: max(var(--col), calc(100svh * 900 / 1950));
+  --aw: max(var(--col), calc(var(--view-h) * 900 / 1950));
   --ah: calc(var(--aw) * 1950 / 900);                 /* 1% of the invitation width (phone width, max 480px) */
   --ink: #4a3b47;
   --ink-soft: #6c5c69;
@@ -23,16 +24,17 @@
   --ivory: #f6f2f6;
   --page: #efedf3;
 }
+@supports (height: 100dvh) { :root { --view-h: 100dvh; } }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: #5e4f5b; -webkit-text-size-adjust: 100%; }
 body {
   background: radial-gradient(ellipse at 50% 30%, #7d6b79 0%, #4f424d 70%) fixed;
   color: var(--ink);
   font-family: "Cormorant Garamond", Georgia, serif;
-  min-height: 100svh;
+  min-height: var(--view-h);
   -webkit-font-smoothing: antialiased;
 }
-html.locked, body.locked { overflow: hidden; height: 100svh; overscroll-behavior: none; }
+html.locked, body.locked { overflow: hidden; height: var(--view-h); overscroll-behavior: none; }
 /* first paint: nothing half-loaded is shown; a small quiet ring turns until the envelope images are in, then it all fades in */
 #app { transition: opacity .7s ease; }
 body:not(.ready) #app { opacity: 0; }
@@ -44,7 +46,7 @@ body.ready::before { opacity: 0; animation: none; }
 img { display: block; max-width: 100%; }
 
 /* ============ 1. card ============ */
-.card-sec { position: relative; width: 100%; height: 100svh; overflow: hidden; background: #b3a8b3; }
+.card-sec { position: relative; width: 100%; height: var(--view-h); overflow: hidden; background: #b3a8b3; }
 .card-art { position: absolute; left: 50%; top: 50%; width: var(--aw); aspect-ratio: 900 / 1950; translate: -50% -50%;
   --u: calc(var(--aw) / 100); background: url(../assets/card/ivory-card.webp?v=20261126m) center / 100% 100% no-repeat; }
 /* as the envelope opens, the wrapped card starts a little further back and comes forward */
@@ -153,7 +155,7 @@ body.revealed .c-line:nth-child(8) { transition-delay: .24s; }
 .reveal.in { opacity: 1; transform: none; }
 
 /* ============ opening sequence ============ */
-#opening { touch-action: none; position: fixed; top: 0; left: 50%; width: 100%; max-width: var(--col); height: 100svh; transform: translateX(-50%); overflow: hidden; z-index: 10; perspective: 1600px; }
+#opening { touch-action: none; position: fixed; top: 0; left: 50%; width: 100%; max-width: var(--col); height: var(--view-h); transform: translateX(-50%); overflow: hidden; z-index: 10; perspective: 1600px; }
 #opening.gone { display: none; }
 .cover-box { position: absolute; left: 50%; top: 50%; width: var(--aw); aspect-ratio: 900 / 1950; translate: -50% -50%; }
 
@@ -218,7 +220,7 @@ body.revealed .c-line:nth-child(8) { transition-delay: .24s; }
 #opening.drop .env-shadow { opacity: 0 !important; }
 
 /* ============ music button ============ */
-.music { position: fixed; z-index: 20; bottom: calc(16px + env(safe-area-inset-bottom)); right: max(16px, calc(50% - var(--col) / 2 + 16px));
+.music { position: fixed; z-index: 20; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); right: max(calc(16px + env(safe-area-inset-right, 0px)), calc(50% - var(--col) / 2 + 16px));
   width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.75); background: rgba(110,95,110,.35);
   color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); display: grid; place-items: center; cursor: pointer; }
 .music[hidden] { display: none; }
@@ -236,6 +238,15 @@ body.revealed .c-line:nth-child(8) { transition-delay: .24s; }
 @media (orientation: landscape) and (max-height: 520px) { :root { --col: min(100vw, 400px); } .card-sec { height: var(--ah); } }
 /* phones: the invitation always fills the full width (close-up, like the video) */
 @media (max-width: 520px) and (orientation: portrait) { :root { --col: 100vw; } }
+@media (pointer: coarse) and (orientation: portrait) and (max-width: 767px) { :root { --col: 100vw; } }
+/* In landscape the opening is full bleed. Keep the revealed card at its
+   original readable width, and the seal and hint inside the short viewport. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
+  #opening { max-width: none; }
+  #envStage { --aw: 100vw; }
+  .seal { width: min(37.8%, calc(var(--view-h) * .38)); }
+  .tap-hint { top: min(calc(51.3% + var(--view-h) * .24 + 8px), calc(50% + var(--view-h) / 2 - env(safe-area-inset-bottom, 0px) - 42px)); }
+}
 
 :root {
   --ink: #513c27;
@@ -288,7 +299,7 @@ body { background: radial-gradient(ellipse at 50% 30%, #f9f4e9, #cbb798 85%) fix
     0 0 0 calc(var(--u) * 1.3) #f3e4c6, 0 0 0 calc(var(--u) * 2.55) #cbb28a,
     0 0 0 calc(var(--u) * 2.8) #92754e, 0 5px 12px calc(var(--u) * 2) #604d344d;
 }
-.loc-sec { background: var(--paper); color: var(--ink); }
+.loc-sec { background: var(--paper); color: var(--ink); padding-bottom: calc(var(--u) * 16 + env(safe-area-inset-bottom, 0px)); }
 .loc-venue, .loc-place, .loc-text, .foot { color: var(--ink); }
 .loc-sketch { filter: var(--gild); }
 .btn-dir {

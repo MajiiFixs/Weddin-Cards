@@ -34,11 +34,11 @@ window.INVITE = {
   mapsUrl: "https://share.google/fbBdVTYk7TCEu4ayJ",
   directionsLabel: "Get directions",
 
-  // music (optional): put an mp3 at assets/music.mp3 — the button hides itself if there is none
-  music: "",
+  // The mix has its volume reduction and fades baked in for mobile playback.
+  music: "assets/invitation-music.mp3",
 
   // footer
-  footer: "With love, Muhammad Shaffan Ahsan & Hanniya Minhaj"
+  footer: "Kindly grace the occasion with your presence."
 };
 
 window.BOW_DIR = "assets/bow";
