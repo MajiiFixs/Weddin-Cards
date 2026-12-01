@@ -9,9 +9,14 @@ const host = process.env.VERCEL_ENV === "production"
 if (host) {
   const page = path.join(output, "index.html");
   const origin = new URL(`https://${host}`).origin;
-  const html = fs.readFileSync(page, "utf8").replace(
+  let html = fs.readFileSync(page, "utf8");
+  html = html.replace(
     'property="og:image" content="/assets/',
     `property="og:image" content="${origin}/assets/`
+  );
+  html = html.replace(
+    'name="twitter:image" content="/assets/',
+    `name="twitter:image" content="${origin}/assets/`
   );
   fs.writeFileSync(page, html);
 }
