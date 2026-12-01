@@ -5,14 +5,18 @@ window.INVITE = {
   // card
   dua: "بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",
   translation: "May Allah bless you and send blessings upon you, and bring goodness between you.",
-  host: "Hosted By: Mrs Taj Muhammad",
+  hostName: "Mrs Taj Muhammad",
+  inviteLine: "requests the pleasure of your company at the Nikkah of",
   name1: "Muhammad Shaffan Ahsan",
   groomParent: "S/O Najeeb Ullah Khan",
   joiner: "&",
   name2: "Hanniya Minhaj",
   brideParent: "D/O Minhaj Ahmed",
   dateText: "22.12.2026",
-  eventLine: "Nikkah · 1:00–3:00 PM",
+  schedule: [
+    { label: "Nikkah", time: "1:00 PM" },
+    { label: "Lunch", time: "2:00 PM" }
+  ],
   venue: "JFC Arena Hall",
   place: "Sector E, DHA Phase II, Islamabad",
 

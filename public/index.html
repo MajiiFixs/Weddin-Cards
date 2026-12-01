@@ -32,7 +32,7 @@
 
 
 
-<link rel="stylesheet" href="styles/invite.css">
+<link rel="stylesheet" href="styles/invite.css?v=20261201d">
 </head>
 <body class="locked">
 <div id="app">
@@ -46,12 +46,12 @@
       <div class="card-text">
         <p class="c-line c-dua" lang="ar" dir="rtl" data-k="dua"></p>
         <p class="c-line c-translation" data-k="translation"></p>
+        <p class="c-line c-invite"><span class="c-host-name" data-k="hostName"></span><span class="c-invite-sub" data-k="inviteLine"></span></p>
         <p class="c-line c-name"><span data-k="name1"></span> <span class="c-parent" data-k="groomParent"></span></p>
         <p class="c-line c-amp" data-k="joiner"></p>
         <p class="c-line c-name"><span data-k="name2"></span> <span class="c-parent" data-k="brideParent"></span></p>
         <p class="c-line c-date" data-k="dateText"></p>
-        <p class="c-line c-event" data-k="eventLine"></p>
-        <p class="c-line c-host" data-k="host"></p>
+        <div class="c-line c-schedule" id="cardSchedule"></div>
       </div>
       </div>
       <div class="scroll-hint" aria-hidden="true"><span></span></div>
@@ -160,17 +160,13 @@
     <button class="seal" id="seal" aria-label="Open the invitation"></button>
     </div>
   </div>
-
-  <button class="music" id="musicBtn" aria-label="Music on or off" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="mute" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-  </button>
 </div>
 
 
 
 
-<script src="scripts/config.js"></script>
-<script src="scripts/invite.js"></script>
+<script src="scripts/config.js?v=20261201"></script>
+<script src="scripts/invite.js?v=20261201d"></script>
 <script src="scripts/install.js"></script>
 </body>
 </html>

@@ -5,6 +5,24 @@
 
   // ---------- fill in the wording ----------
   document.querySelectorAll("[data-k]").forEach(el => { el.textContent = C[el.dataset.k] ?? ""; });
+  const schedEl = $("#cardSchedule");
+  if (schedEl && Array.isArray(C.schedule)) {
+    schedEl.replaceChildren(...C.schedule.map(item => {
+      const row = document.createElement("p");
+      row.className = "c-sched-row";
+      const label = document.createElement("span");
+      label.className = "c-sched-label";
+      label.textContent = item.label ?? "";
+      const dots = document.createElement("span");
+      dots.className = "c-sched-dots";
+      dots.setAttribute("aria-hidden", "true");
+      const time = document.createElement("span");
+      time.className = "c-sched-time";
+      time.textContent = item.time ?? "";
+      row.append(label, dots, time);
+      return row;
+    }));
+  }
   $("#locText").innerHTML = (C.locationText || []).map(p => `<p>${p.replace(/[<>&]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]))}</p>`).join("");
   const dir = $("#dirBtn");
   dir.textContent = C.directionsLabel || "Get directions";
@@ -71,9 +89,9 @@
   })();
 
   // ---------- music ----------
-  const mBtn = $("#musicBtn"), AudioEngine = window.AudioContext || window.webkitAudioContext;
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
   const melody = [293.66, 440, 369.99, 440, 329.63, 493.88, 392, 493.88, 349.23, 440, 392, 329.63, 293.66, 369.99, 440, 369.99];
-  let audioCtx, master, beat, step = 0, musicOn = false, musicChoice = false, revision = 0;
+  let audioCtx, master, beat, step = 0, musicOn = false;
   function chime() {
     if (!musicOn || document.hidden || audioCtx.state !== "running") return;
     const t = audioCtx.currentTime, f = melody[step % melody.length];
@@ -90,26 +108,19 @@
     if (step % 4 === 0) tone("triangle", f / 2, .05, 2.1);
     step++;
   }
-  async function setMusic(on) {
-    const id = ++revision;
+  async function startMusic() {
+    if (!AudioEngine || musicOn) return;
+    musicOn = true;
     clearInterval(beat);
-    musicOn = Boolean(AudioEngine && on);
-    mBtn.classList.toggle("muted", !musicOn);
-    mBtn.setAttribute("aria-pressed", String(musicOn));
     try {
-      if (!musicOn) { if (audioCtx) await audioCtx.suspend(); return; }
       if (!audioCtx) {
         audioCtx = new AudioEngine(); master = audioCtx.createGain();
         master.gain.value = .15; master.connect(audioCtx.destination);
       }
       await audioCtx.resume();
-      if (id !== revision) return;
       chime(); beat = setInterval(chime, 520);
-    } catch { if (id === revision && musicOn) setMusic(false); }
+    } catch { musicOn = false; }
   }
-  mBtn.hidden = !AudioEngine;
-  setMusic(false);
-  mBtn.addEventListener("click", () => { musicChoice = true; setMusic(!musicOn); });
 
   // ---------- opening sequence ----------
   const op = $("#opening");
@@ -271,24 +282,36 @@
       const Z = Ls * Math.sin(a), m = P / (P - Z), dy = Ls * Math.cos(a) * m - Ls;
       const sq = lerpTab(SEAL_SQUASH, deg);
       seal.style.transform = `translate(-50%, -50%) translateY(${dy.toFixed(2)}px) scale(${m.toFixed(4)}, ${(m * sq).toFixed(4)})`;
-      seal.style.filter = `brightness(${lerpTab(SEAL_LIGHT, deg).toFixed(3)}) drop-shadow(0 1px 1.5px rgba(30,16,26,.5)) drop-shadow(3px ${(7 + deg / 14).toFixed(1)}px 8px rgba(34,18,30,.62)) drop-shadow(6px ${(14 + deg / 7).toFixed(1)}px ${(18 + deg / 9).toFixed(1)}px rgba(34,18,30,.44))`;
+      seal.style.filter = `saturate(1.55) contrast(1.07) brightness(${(lerpTab(SEAL_LIGHT, deg) * 1.04).toFixed(3)}) drop-shadow(0 1px 1.5px rgba(40,24,10,.52)) drop-shadow(3px ${(7 + deg / 14).toFixed(1)}px 9px rgba(48,30,12,.55)) drop-shadow(6px ${(14 + deg / 7).toFixed(1)}px ${(18 + deg / 9).toFixed(1)}px rgba(48,30,12,.38))`;
       seal.style.opacity = String(1 - clamp01((deg - 92) / 6));
       flap.style.opacity = deg > 94 ? "0" : "1";              // past vertical it would only show as a sliver
       pocket.style.opacity = (lerpTab(POCKET, T) * pocketOut).toFixed(3);
     });
   }
   document.documentElement.classList.add("locked");
+  const tapHint = $("#tapHint");
+  let hintTimer = 0, started = false;
   (function firstPaint() {
     const urls = ["assets/envelope/ivory-envelope-body.webp?v=20261126m", "assets/envelope/ivory-envelope-flap.webp?v=20261126m", "assets/envelope/seal.webp?v=20261126m"];
-    const done = () => { body.classList.add("ready"); setTimeout(loadBow, 60); };   // then decode the bow frames in the background
+    let readyDone = false;
+    const done = () => {
+      if (readyDone) return;
+      readyDone = true;
+      body.classList.add("ready");
+      setTimeout(loadBow, 60);
+      if (tapHint && !started) {
+        hintTimer = setTimeout(() => { if (!started) tapHint.classList.add("visible"); }, 5500);
+      }
+    };
     Promise.all(urls.map(u => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = u; }))).then(done);
     setTimeout(done, 3000);
   })();
   op.addEventListener("touchmove", e => e.preventDefault(), { passive: false });   // no rubber-band scrolling under the envelope (iOS)
-  let started = false;
   async function openInvitation() {
     if (started) return; started = true;
-    if (!musicChoice) setMusic(true);
+    clearTimeout(hintTimer);
+    if (tapHint) tapHint.classList.remove("visible");
+    startMusic();
     // Normal tabs require a user gesture. Do not delay the opening if fullscreen is denied.
     if (matchMedia("(pointer: coarse) and (display-mode: browser)").matches &&
         document.fullscreenEnabled && !document.fullscreenElement) {
