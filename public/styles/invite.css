@@ -14,8 +14,8 @@
   --col: min(100vw, 800px, calc(var(--view-h) * 390 / 790));
   --u: calc(var(--col) / 100);
   /* the artwork (envelope, fabric, card) is always drawn at its true 900:1950 proportions and never stretched:
-     wide enough to fill the column, and tall enough to fill the window (the screen shows a centred close-up) */
-  --aw: max(var(--col), calc(var(--view-h) * 900 / 1950));
+     sized to FIT the screen (both width and height) so the whole envelope is visible without cropping edges */
+  --aw: min(var(--col), calc(var(--view-h) * 900 / 1950));
   --ah: calc(var(--aw) * 1950 / 900);                 /* 1% of the invitation width (phone width, max 480px) */
   --ink: #4a3b47;
   --ink-soft: #6c5c69;
@@ -26,13 +26,14 @@
 }
 @supports (height: 100dvh) { :root { --view-h: 100dvh; } }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: #5e4f5b; -webkit-text-size-adjust: 100%; }
+html { background: #5e4f5b; -webkit-text-size-adjust: 100%; overscroll-behavior: none; touch-action: pan-y; }
 body {
   background: radial-gradient(ellipse at 50% 30%, #7d6b79 0%, #4f424d 70%) fixed;
   color: var(--ink);
   font-family: "Cormorant Garamond", Georgia, serif;
   min-height: var(--view-h);
   -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
 }
 html.locked, body.locked { overflow: hidden; height: var(--view-h); overscroll-behavior: none; }
 /* first paint: nothing half-loaded is shown; a small quiet ring turns until the envelope images are in, then it all fades in */
@@ -138,6 +139,28 @@ body.revealed .c-line:nth-child(8) { transition-delay: .24s; }
 .cameo img { width: 100%; height: 100%; object-fit: cover; }
 .cameo canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .9s ease; }
 .cameo canvas.done { opacity: 0; pointer-events: none; }
+
+/* save-the-date reveal: appears under the cameo once the scratch is cleared */
+.save-date {
+  position: absolute; left: 50%; bottom: calc(var(--u) * 9); transform: translateX(-50%) translateY(18px);
+  width: 78%; text-align: center; opacity: 0; pointer-events: none;
+  transition: opacity 1s ease .25s, transform 1s ease .25s;
+  text-shadow: 0 1px 2px rgba(255,248,235,.55);
+}
+.save-date.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+.sd-title { font-family: "Monsieur La Doulaise", "Pinyon Script", cursive; font-size: calc(var(--u) * 8.5); line-height: 1; color: var(--ink); }
+.sd-date { font-size: calc(var(--u) * 5.2); font-weight: 700; letter-spacing: .06em; margin-top: calc(var(--u) * 1.4); color: var(--ink); font-variant-numeric: oldstyle-nums; }
+.sd-venue { font-size: calc(var(--u) * 3.3); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; margin-top: calc(var(--u) * .8); color: var(--ink-soft); }
+.sd-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-top: calc(var(--u) * 4.5); padding: calc(var(--u) * 2.2) calc(var(--u) * 5.5);
+  background: var(--gold); color: #fff8ec; border: none; border-radius: 99px;
+  font-family: "Jost", sans-serif; font-weight: 600; font-size: calc(var(--u) * 3);
+  letter-spacing: .18em; text-transform: uppercase; cursor: pointer;
+  box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3.5) rgba(70,45,15,.35);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.sd-btn:hover, .sd-btn:active { transform: translateY(-1px); filter: brightness(1.06); box-shadow: 0 calc(var(--u) * 1.4) calc(var(--u) * 4.5) rgba(70,45,15,.42); }
 
 /* ============ 4. location ============ */
 .loc-sec { background: #ebe8f0; text-align: center; padding: calc(var(--u) * 27) calc(var(--u) * 7.5) calc(var(--u) * 16); color: #2f2b34; }
@@ -272,11 +295,10 @@ body.revealed .c-line:nth-child(8) { transition-delay: .24s; }
 /* phones: the invitation always fills the full width (close-up, like the video) */
 @media (max-width: 520px) and (orientation: portrait) { :root { --col: 100vw; } }
 @media (pointer: coarse) and (orientation: portrait) and (max-width: 767px) { :root { --col: 100vw; } }
-/* In landscape the opening is full bleed. Keep the revealed card at its
-   original readable width, and the seal and hint inside the short viewport. */
+/* In landscape the envelope still fits fully (no cropping), centered on screen. */
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
   #opening { max-width: none; }
-  #envStage { --aw: 100vw; }
+  #envStage { --aw: min(100vw, calc(var(--view-h) * 900 / 1950)); }
   .seal { width: min(37.8%, calc(var(--view-h) * .38)); }
   .tap-hint { top: min(calc(51.3% + var(--view-h) * .24 + 8px), calc(50% + var(--view-h) / 2 - env(safe-area-inset-bottom, 0px) - 42px)); }
 }

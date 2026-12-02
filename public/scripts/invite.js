@@ -30,6 +30,34 @@
     encodeURIComponent(C.mapsDestination || [C.venue, C.place].filter(Boolean).join(", "));
   $("#photo").src = C.photo || "assets/card/red-thread-reveal.webp";
 
+  // ---------- fullscreen / browser-bar / edge-swipe suppression ----------
+  // Hide the mobile address bar by nudging the scroll position after load.
+  if (window.scrollTo) setTimeout(() => window.scrollTo(0, 1), 300);
+  // Try to enter fullscreen on the first user gesture (best-effort; silently ignored where unsupported).
+  const tryFullscreen = () => {
+    if (!document.fullscreenElement && document.fullscreenEnabled) {
+      document.documentElement.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+    }
+    document.removeEventListener("pointerdown", tryFullscreen);
+    document.removeEventListener("touchstart", tryFullscreen);
+  };
+  document.addEventListener("pointerdown", tryFullscreen, { once: true });
+  document.addEventListener("touchstart", tryFullscreen, { once: true });
+  // Block horizontal overscroll gestures that can trigger the OS "swipe to exit" hint.
+  let touchStartX = 0, touchStartY = 0;
+  document.addEventListener("touchstart", e => {
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener("touchmove", e => {
+    if (e.target && e.target.closest("#scratch")) return;   // don't interfere with scratching
+    const dx = e.touches[0].clientX - touchStartX;
+    const dy = e.touches[0].clientY - touchStartY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 24) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
   // ---------- card: glossy "mirror" centre panel (same arch as the embossed frame in assets/card/ivory-card.webp) ----------
   (function cardSheen() {
     const host = $(".card-sheen"); if (!host) return;
@@ -461,12 +489,61 @@
     const data = ctx.getImageData(0, 0, w, h).data;
     let clear = 0, tot = 0;
     for (let i = 3; i < data.length; i += 4 * 37) { tot++; if (data[i] < 40) clear++; }
-    if (clear / tot > 0.42) { scratched = true; cv.classList.add("done"); }
+    if (clear / tot > 0.42) {
+      scratched = true;
+      cv.classList.add("done");
+      // reveal the save-the-date block once the photo is uncovered
+      const sd = $("#saveDate");
+      if (sd) { sd.classList.add("show"); sd.setAttribute("aria-hidden", "false"); }
+    }
   }
   let down = false;
   cv.addEventListener("pointerdown", e => { down = true; cv.setPointerCapture(e.pointerId); scratchAt(e); });
   cv.addEventListener("pointermove", e => { if (down) scratchAt(e); });
   ["pointerup", "pointercancel", "pointerleave"].forEach(ev => cv.addEventListener(ev, () => { down = false; }));
+
+  // ---------- add to calendar (.ics download) ----------
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function toICSDate(d) {
+    return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`;
+  }
+  function downloadCalendar() {
+    const start = new Date(C.countdownTo || "2026-12-22T13:00:00+05:00");
+    const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);   // 3-hour event
+    const venue = [C.venue, C.place].filter(Boolean).join(", ");
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Nikkah Invitation//EN",
+      "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      `UID:nikkah-${start.getTime()}@nikkah-invitation`,
+      `DTSTAMP:${toICSDate(new Date())}`,
+      `DTSTART:${toICSDate(start)}`,
+      `DTEND:${toICSDate(end)}`,
+      `SUMMARY:Nikkah of ${C.name1} & ${C.name2}`,
+      `DESCRIPTION:Nikkah ceremony of ${C.name1} and ${C.name2}.`,
+      `LOCATION:${venue}`,
+      "BEGIN:VALARM",
+      "TRIGGER:-PT24H",
+      "ACTION:DISPLAY",
+      "DESCRIPTION:Nikkah ceremony reminder",
+      "END:VALARM",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "nikkah-invitation.ics";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  const calBtn = $("#addCalBtn");
+  if (calBtn) calBtn.addEventListener("click", downloadCalendar);
 
   // ---------- scroll reveals ----------
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 });
