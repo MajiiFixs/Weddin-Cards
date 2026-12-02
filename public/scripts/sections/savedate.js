@@ -77,7 +77,6 @@
   const lineHTML = line.split(/\s+·\s+/).map(s => `<span>${esc(s)}</span>`).join("");
   mount.innerHTML = `
     <header class="sd-head">
-      <p class="sd-kicker">${esc(T("saveDateKicker", "Save the Date"))}</p>
       <h2 class="sd-heading">${esc(T("saveDateTitle", "Pull to Reveal"))}</h2>
     </header>
     <div class="sd-stage" style="--open:0">
@@ -101,7 +100,7 @@
       </div>
       <div class="sd-hint" aria-hidden="true"><span class="sd-handwrap">${hand}</span><span class="sd-pill">${esc(T("saveDateHint", "Drag the tassel down"))}</span></div>
     </div>
-    <canvas class="sd-confetti" aria-hidden="true"></canvas>`;
+`;
 
   const stage = mount.querySelector(".sd-stage");
   const btn = mount.querySelector(".sd-tassel");
@@ -207,51 +206,97 @@
 
   // ---------- petals and gold leaf ----------
   function confetti() {
-    const cv = mount.querySelector(".sd-confetti");
-    const ctx = cv.getContext && cv.getContext("2d"); if (!ctx) return;
+    // Petals over the whole screen: a quick burst out of the opening scroll, then the air catches them and
+    // everything slows into a long, soft slow-motion fall (rose petals, gold leaf and a few sage leaves).
+    const cv = document.createElement("canvas");
+    cv.className = "sd-petals"; cv.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cv);
+    const ctx = cv.getContext && cv.getContext("2d"); if (!ctx) { cv.remove(); return; }
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const W = mount.clientWidth, H = Math.min(mount.clientHeight, window.innerHeight * 1.2);
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    cv.style.height = H + "px";
-    ctx.scale(dpr, dpr);
-    const u = unit();
-    const sr = stage.getBoundingClientRect(), mr = mount.getBoundingClientRect();
-    const oy = sr.top - mr.top;
-    const cols = [["#fbf4e6", "#d9c7a6"], ["#ecc9c0", "#c99a8f"], ["#f2d6cf", "#d2a89d"], ["#c3cdb0", "#97a582"], ["#d9b876", "#9c7a43"], ["#e8cf98", "#b08d4f"]];
-    const N = 78, parts = [];
-    for (let i = 0; i < N; i++) {
-      const gold = i % 3 === 0;
-      const c = gold ? cols[4 + (i % 2)] : cols[i % 4];
+    let W = 0, H = 0;
+    const size = () => { W = window.innerWidth; H = window.innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); window.addEventListener("resize", size);
+    const u = Math.min(W, 800) / 100;
+
+    // each petal look is drawn once into a small sprite (cheap to draw hundreds of times per frame)
+    const sprite = (w, h, draw) => { const c = document.createElement("canvas"); c.width = Math.ceil(w * dpr); c.height = Math.ceil(h * dpr);
+      const g = c.getContext("2d"); g.scale(dpr, dpr); draw(g, w, h); return c; };
+    const petal = (light, mid, edge) => sprite(40, 48, (g, w, h) => {
+      const gr = g.createRadialGradient(w * .5, h * .62, 2, w * .5, h * .55, h * .62);
+      gr.addColorStop(0, light); gr.addColorStop(.7, mid); gr.addColorStop(1, edge);
+      g.fillStyle = gr; g.beginPath();
+      g.moveTo(w * .5, h * .98);
+      g.bezierCurveTo(w * .02, h * .78, w * .0, h * .25, w * .3, h * .06);      // left side up to the top
+      g.quadraticCurveTo(w * .5, h * .16, w * .7, h * .06);                     // the little notch at the top
+      g.bezierCurveTo(w * 1, h * .25, w * .98, h * .78, w * .5, h * .98);
+      g.fill();
+      g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 1; g.beginPath(); g.moveTo(w * .5, h * .9); g.quadraticCurveTo(w * .46, h * .5, w * .5, h * .2); g.stroke();
+    });
+    const leaf = (c1, c2) => sprite(22, 44, (g, w, h) => {
+      const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, c1); gr.addColorStop(1, c2);
+      g.fillStyle = gr; g.beginPath(); g.moveTo(w * .5, 0); g.quadraticCurveTo(w * 1.05, h * .5, w * .5, h); g.quadraticCurveTo(-w * .05, h * .5, w * .5, 0); g.fill();
+      g.strokeStyle = "rgba(255,255,255,.4)"; g.lineWidth = .8; g.beginPath(); g.moveTo(w * .5, h * .08); g.lineTo(w * .5, h * .92); g.stroke();
+    });
+    const flake = (c1, c2) => sprite(26, 26, (g, w, h) => {
+      const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, c1); gr.addColorStop(.5, "#fff3d0"); gr.addColorStop(1, c2);
+      g.fillStyle = gr; g.beginPath(); g.moveTo(w * .1, h * .3); g.lineTo(w * .7, h * .05); g.lineTo(w * .95, h * .6); g.lineTo(w * .35, h * .95); g.closePath(); g.fill();
+    });
+    const LOOKS = [
+      { s: petal("#fff1ee", "#eec3b9", "#cf9184"), w: 1, n: 6 },     // blush rose petals
+      { s: petal("#fffaf2", "#f1e1cb", "#d2b88f"), w: 1, n: 3 },     // ivory petals
+      { s: petal("#f9e0dc", "#e0a99d", "#b8776b"), w: 1, n: 3 },     // deeper rose
+      { s: flake("#e9cf94", "#a9843f"), w: .62, n: 4 },              // gold leaf
+      { s: leaf("#c9d3b6", "#97a582"), w: .55, n: 2 }                // sage leaves
+    ];
+    const pick = () => { let r = Math.random() * 18; for (const L of LOOKS) { if ((r -= L.n) < 0) return L; } return LOOKS[0]; };
+
+    const sr = stage.getBoundingClientRect();
+    const ox = sr.left + sr.width / 2, oy = sr.top + sr.height * 0.42;    // the heart of the unrolled scroll
+    const parts = [];
+    const add = (burst) => {
+      const L = pick(), sc = (burst ? 1 : .85) * (0.7 + Math.random() * 0.6);
+      const ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.7, sp = u * (burst ? 95 + Math.random() * 150 : 0);
       parts.push({
-        x: W * (0.12 + Math.random() * 0.76), y: oy - Math.random() * u * 10 + u * 4,
-        vx: (Math.random() - 0.5) * u * 9, vy: -Math.random() * u * 10 - u * 2,
-        r: u * (gold ? 0.9 + Math.random() * 0.7 : 1.4 + Math.random() * 1.1),
-        rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 5, flip: Math.random() * 6.28, vf: 3 + Math.random() * 4,
-        sway: Math.random() * 6.28, gold, c, delay: Math.random() * 0.45
+        L, sz: u * 6.2 * L.w * sc,
+        x: burst ? ox + (Math.random() - .5) * sr.width * .5 : Math.random() * W,
+        y: burst ? oy + (Math.random() - .5) * sr.height * .3 : -u * 6 - Math.random() * H * .5,
+        vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
+        rot: Math.random() * 6.28, vr: (Math.random() - .5) * 4,
+        flip: Math.random() * 6.28, vf: 1.5 + Math.random() * 2.5,
+        sway: Math.random() * 6.28, swayAmp: u * (2.5 + Math.random() * 4.5), swaySp: .9 + Math.random() * 1.1,
+        term: u * (5.5 + Math.random() * 4.5) * (L.w < .7 ? .85 : 1)            // slow terminal fall speed: the slow-motion drift
       });
-    }
-    const t0 = performance.now(), DUR = 2.6;
+    };
+    const BURST = W < 600 ? 150 : 200, RAIN = W < 600 ? 60 : 90;
+    for (let i = 0; i < BURST; i++) add(true);
+    let rained = 0;
+
+    const t0 = performance.now(), DUR = 8.5;
     let last = t0;
     function frame(now) {
-      const t = (now - t0) / 1000, dt = Math.min(0.033, (now - last) / 1000); last = now;
+      const t = (now - t0) / 1000, dt = Math.min(0.04, (now - last) / 1000); last = now;
+      // a gentle shower from above joins the burst for the first seconds
+      while (rained < RAIN && rained < RAIN * Math.min(1, t / 2.2)) { add(false); rained++; }
       ctx.clearRect(0, 0, W, H);
+      const fade = Math.max(0, Math.min(1, (DUR - t) / 1.6));
       for (const p of parts) {
-        if (t < p.delay) continue;
-        p.vy += u * 26 * dt; p.vy = Math.min(p.vy, u * (p.gold ? 16 : 12));
-        p.vx *= 0.985;
-        p.sway += dt * 2.2;
-        p.x += (p.vx + Math.sin(p.sway) * u * 3) * dt; p.y += p.vy * dt;
-        p.rot += p.vr * dt; p.flip += p.vf * dt;
-        const a = Math.max(0, Math.min(1, (DUR - t) / 0.7)) * Math.min(1, (t - p.delay) * 6);
-        if (a <= 0) continue;
-        ctx.save(); ctx.globalAlpha = a; ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, Math.abs(Math.cos(p.flip)) * 0.85 + 0.15);
-        ctx.fillStyle = p.c[0]; ctx.strokeStyle = p.c[1]; ctx.lineWidth = Math.max(0.6, u * 0.12);
-        ctx.beginPath();
-        if (p.gold) { ctx.moveTo(0, -p.r); ctx.lineTo(p.r * 0.75, 0); ctx.lineTo(0, p.r); ctx.lineTo(-p.r * 0.75, 0); ctx.closePath(); }
-        else { ctx.moveTo(0, -p.r); ctx.bezierCurveTo(p.r * 0.9, -p.r * 0.6, p.r * 0.7, p.r * 0.7, 0, p.r); ctx.bezierCurveTo(-p.r * 0.7, p.r * 0.7, -p.r * 0.9, -p.r * 0.6, 0, -p.r); }
-        ctx.fill(); ctx.stroke(); ctx.restore();
+        // air drag: strong at first (the burst brakes quickly), then a calm slow-motion fall
+        const drag = Math.exp(-dt * 3.2);
+        p.vx *= drag; p.vy = p.vy * drag + (p.term - p.vy) * (1 - drag) * 0.9;
+        p.sway += dt * p.swaySp;
+        p.x += (p.vx + Math.sin(p.sway) * p.swayAmp) * dt;
+        p.y += p.vy * dt;
+        p.rot += (p.vr + Math.sin(p.sway) * .6) * dt; p.flip += p.vf * dt;
+        if (p.y > H + 40 || p.x < -60 || p.x > W + 60) continue;
+        const sy = Math.cos(p.flip);                                          // tumbling: the petal turns edge-on and back
+        ctx.save(); ctx.globalAlpha = fade * (0.82 + 0.18 * Math.abs(sy));
+        ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, Math.abs(sy) * .85 + .15);
+        const s = p.L.s, h = p.sz, w = h * s.width / s.height;
+        ctx.drawImage(s, -w / 2, -h / 2, w, h);
+        ctx.restore();
       }
-      if (t < DUR) requestAnimationFrame(frame); else ctx.clearRect(0, 0, W, H);
+      if (t < DUR) requestAnimationFrame(frame);
+      else { window.removeEventListener("resize", size); cv.remove(); }
     }
     requestAnimationFrame(frame);
   }
