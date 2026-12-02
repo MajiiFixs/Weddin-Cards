@@ -209,18 +209,18 @@
     const cv = mount.querySelector(".sd-confetti");
     const ctx = cv.getContext && cv.getContext("2d"); if (!ctx) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const W = mount.clientWidth, H = Math.min(mount.clientHeight, window.innerHeight * 1.2);
+    const W = mount.clientWidth, H = Math.min(mount.clientHeight + window.innerHeight * 0.3, window.innerHeight * 1.8);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     cv.style.height = H + "px";
     ctx.scale(dpr, dpr);
     const u = unit();
     const sr = stage.getBoundingClientRect(), mr = mount.getBoundingClientRect();
     const oy = sr.top - mr.top;
-    const cols = [["#fbf4e6", "#d9c7a6"], ["#ecc9c0", "#c99a8f"], ["#f2d6cf", "#d2a89d"], ["#c3cdb0", "#97a582"], ["#d9b876", "#9c7a43"], ["#e8cf98", "#b08d4f"]];
+    const cols = [["#fbf4e6", "#d9c7a6"], ["#ecc9c0", "#c99a8f"], ["#f2d6cf", "#d2a89d"], ["#c3cdb0", "#97a582"], ["#ecd39e", "#b48e4c"], ["#d9b876", "#9c7a43"], ["#e8cf98", "#b08d4f"]];   // ivory, blush, rose, sage, golden petal | gold leaf
     const N = 78, parts = [];
     for (let i = 0; i < N; i++) {
       const gold = i % 3 === 0;
-      const c = gold ? cols[4 + (i % 2)] : cols[i % 4];
+      const c = gold ? cols[5 + (i % 2)] : cols[i % 5];
       parts.push({
         x: W * (0.12 + Math.random() * 0.76), y: oy - Math.random() * u * 10 + u * 4,
         vx: (Math.random() - 0.5) * u * 9, vy: -Math.random() * u * 10 - u * 2,
@@ -229,19 +229,19 @@
         sway: Math.random() * 6.28, gold, c, delay: Math.random() * 0.45
       });
     }
-    const t0 = performance.now(), DUR = 2.6;
+    const t0 = performance.now(), DUR = 4.8;          // they drift further down the page and linger before fading
     let last = t0;
     function frame(now) {
       const t = (now - t0) / 1000, dt = Math.min(0.033, (now - last) / 1000); last = now;
       ctx.clearRect(0, 0, W, H);
       for (const p of parts) {
         if (t < p.delay) continue;
-        p.vy += u * 26 * dt; p.vy = Math.min(p.vy, u * (p.gold ? 16 : 12));
+        p.vy += u * 40 * dt; p.vy = Math.min(p.vy, u * (p.gold ? 27 : 22));
         p.vx *= 0.985;
         p.sway += dt * 2.2;
         p.x += (p.vx + Math.sin(p.sway) * u * 3) * dt; p.y += p.vy * dt;
         p.rot += p.vr * dt; p.flip += p.vf * dt;
-        const a = Math.max(0, Math.min(1, (DUR - t) / 0.7)) * Math.min(1, (t - p.delay) * 6);
+        const a = Math.max(0, Math.min(1, (DUR - t) / 1.4)) * Math.min(1, (t - p.delay) * 6);
         if (a <= 0) continue;
         ctx.save(); ctx.globalAlpha = a; ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, Math.abs(Math.cos(p.flip)) * 0.85 + 0.15);
         ctx.fillStyle = p.c[0]; ctx.strokeStyle = p.c[1]; ctx.lineWidth = Math.max(0.6, u * 0.12);
