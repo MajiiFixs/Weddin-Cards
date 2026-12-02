@@ -210,11 +210,11 @@
     // everything slows into a long, soft slow-motion fall (rose petals, gold leaf and a few sage leaves).
     const cv = document.createElement("canvas");
     cv.className = "sd-petals"; cv.setAttribute("aria-hidden", "true");
-    document.body.appendChild(cv);
+    sec.appendChild(cv);                                                   // petals stay inside the reveal section
     const ctx = cv.getContext && cv.getContext("2d"); if (!ctx) { cv.remove(); return; }
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     let W = 0, H = 0;
-    const size = () => { W = window.innerWidth; H = window.innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    const size = () => { W = sec.clientWidth; H = sec.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     size(); window.addEventListener("resize", size);
     const u = Math.min(W, 800) / 100;
 
@@ -251,15 +251,15 @@
     const pick = () => { let r = Math.random() * 18; for (const L of LOOKS) { if ((r -= L.n) < 0) return L; } return LOOKS[0]; };
 
     const sr = stage.getBoundingClientRect();
-    const ox = sr.left + sr.width / 2, oy = sr.top + sr.height * 0.42;    // the heart of the unrolled scroll
+    const secR = sec.getBoundingClientRect(); const ox = sr.left - secR.left + sr.width / 2, oy = sr.top - secR.top + sr.height * 0.42;    // the heart of the unrolled scroll
     const parts = [];
     const add = (burst) => {
       const L = pick(), sc = (burst ? 1 : .85) * (0.7 + Math.random() * 0.6);
-      const ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.7, sp = u * (burst ? 95 + Math.random() * 150 : 0);
+      const ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.7, sp = u * (burst ? 55 + Math.random() * 85 : 0);
       parts.push({
-        L, sz: u * 6.2 * L.w * sc,
-        x: burst ? ox + (Math.random() - .5) * sr.width * .5 : Math.random() * W,
-        y: burst ? oy + (Math.random() - .5) * sr.height * .3 : -u * 6 - Math.random() * H * .5,
+        L, sz: u * 4.4 * L.w * sc,
+        x: burst ? ox + (Math.random() - .5) * sr.width * .5 : ox + (Math.random() - .5) * sr.width,
+        y: burst ? oy + (Math.random() - .5) * sr.height * .3 : oy - sr.height * .55 - Math.random() * u * 20,
         vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
         rot: Math.random() * 6.28, vr: (Math.random() - .5) * 4,
         flip: Math.random() * 6.28, vf: 1.5 + Math.random() * 2.5,
@@ -267,11 +267,11 @@
         term: u * (5.5 + Math.random() * 4.5) * (L.w < .7 ? .85 : 1)            // slow terminal fall speed: the slow-motion drift
       });
     };
-    const BURST = W < 600 ? 150 : 200, RAIN = W < 600 ? 60 : 90;
+    const BURST = 70, RAIN = 20;
     for (let i = 0; i < BURST; i++) add(true);
     let rained = 0;
 
-    const t0 = performance.now(), DUR = 8.5;
+    const t0 = performance.now(), DUR = 5.5;
     let last = t0;
     function frame(now) {
       const t = (now - t0) / 1000, dt = Math.min(0.04, (now - last) / 1000); last = now;

@@ -442,17 +442,10 @@ body { background: radial-gradient(ellipse at 50% 30%, #f9f4e9, #cbb798 85%) fix
 /* ============ closing note ============ */
 /* the exit is quiet: a gold rule, one line, the small seal, and the card's own embossed roses closing the page */
 .end-sec { position: relative; overflow: hidden; background: var(--paper); text-align: center;
-  padding: calc(var(--u) * 16) calc(var(--u) * 10) calc(var(--u) * 46 + env(safe-area-inset-bottom, 0px)); }
+  padding: calc(var(--u) * 12) calc(var(--u) * 10) calc(var(--u) * 14 + env(safe-area-inset-bottom, 0px)); }
 .end-rule { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 2.4); width: 34%; margin: 0 auto calc(var(--u) * 5); }
 .end-rule::before, .end-rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(107,82,48,.5)); }
 .end-rule::after { background: linear-gradient(90deg, rgba(107,82,48,.5), transparent); }
 .end-rule i { width: calc(var(--u) * 1.4); height: calc(var(--u) * 1.4); rotate: 45deg; border: 1px solid #8a6c42; }
 .end-note { position: relative; font-family: "Alex Brush", "Pinyon Script", cursive; font-size: calc(var(--u) * 6.4); line-height: 1.35; color: #4a331c; text-wrap: balance; }
 .end-note.reveal { transition-delay: .15s; }
-.end-seal { position: relative; z-index: 1; width: calc(var(--u) * 13); aspect-ratio: 600 / 720; margin: calc(var(--u) * 7) auto 0;
-  background: url(../assets/envelope/seal.webp?v=2) center / 100% 100% no-repeat;
-  filter: saturate(1.35) drop-shadow(0 2px 3px rgba(60,40,15,.32)) drop-shadow(0 7px 12px rgba(60,40,15,.2)); }
-.end-seal.reveal { transform: translateY(12px) scale(.92); transition-delay: .35s; } .end-seal.reveal.in { transform: none; }
-.end-flora { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--u) * 52); pointer-events: none;
-  background: url(../assets/card/ivory-card.webp) center bottom / 100% auto no-repeat;
-  -webkit-mask: linear-gradient(transparent, #000 55%); mask: linear-gradient(transparent, #000 55%); }
