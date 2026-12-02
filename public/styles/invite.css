@@ -449,3 +449,4 @@ body { background: radial-gradient(ellipse at 50% 30%, #f9f4e9, #cbb798 85%) fix
 .end-rule i { width: calc(var(--u) * 1.4); height: calc(var(--u) * 1.4); rotate: 45deg; border: 1px solid #8a6c42; }
 .end-note { position: relative; font-family: "Alex Brush", "Pinyon Script", cursive; font-size: calc(var(--u) * 6.4); line-height: 1.35; color: #4a331c; text-wrap: balance; }
 .end-note.reveal { transition-delay: .15s; }
+.end-flourish { display: block; width: 62%; max-width: 340px; margin: calc(var(--u) * 5) auto 0; transition-delay: .3s; }
