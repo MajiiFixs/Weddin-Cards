@@ -1,6 +1,6 @@
 // ============================================================
 //  SAVE THE DATE: a paper scroll between two gold rods. The guest pulls the tassel down,
-//  the scroll unrolls and shows the date; then the countdown and the calendar buttons appear.
+//  the scroll unrolls and shows the date; then the Save the Date button appears.
 //  Wording comes from window.INVITE (scripts/config.js); window.INVITE_CAL is set by invite.js.
 // ============================================================
 (function () {
@@ -269,34 +269,38 @@
       return { google: `https://calendar.google.com/calendar/render?${q}`, start, end, title, location };
     })();
 
-    const g = document.createElement("a");
-    g.className = "sd-cta"; g.href = cal.google; g.target = "_blank"; g.rel = "noopener";
-    g.innerHTML = `${calIcon}<span>${esc(T("calendarLabel", "Add to Google Calendar"))}</span>`;
-    box.appendChild(g);
-
+    // one button: "Save the Date". Apple devices get a calendar file with two reminders at 11:00 AM (Pakistan time),
+    // the day before and on the day; everyone else gets the event added straight to Google Calendar.
     const start = cal.start instanceof Date ? cal.start : new Date(cal.start);
     const end = cal.end instanceof Date ? cal.end : new Date(cal.end);
-    if (!Number.isFinite(start.getTime()) || !window.Blob || !window.URL || !URL.createObjectURL) return;
+    const btn = document.createElement("a");
+    btn.className = "sd-cta"; btn.href = cal.google; btn.target = "_blank"; btn.rel = "noopener";
+    btn.innerHTML = `${calIcon}<span>${esc(T("calendarLabel", "Save the Date"))}</span>`;
+    box.appendChild(btn);
+    const apple = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
+    if (!apple || !Number.isFinite(start.getTime()) || !window.Blob || !window.URL || !URL.createObjectURL) return;
     const st = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
     const ix = s => String(s || "").replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
     const fold = l => { let out = "", s = l; while (s.length > 74) { out += s.slice(0, 74) + "\r\n "; s = s.slice(74); } return out + s; };
     const title = cal.title || `Nikkah of ${T("name1", "")} & ${T("name2", "")}`;
     const desc = [line, cal.location].filter(Boolean).join("\n");
+    // 11:00 AM in Pakistan (UTC+5) on the event day, and the same time the day before
+    const hhmm = String(C.reminderTime || "11:00").split(":").map(Number);
+    const dayOf = new Date(start.getTime() + 5 * 3600e3); dayOf.setUTCHours(hhmm[0] - 5, hhmm[1] || 0, 0, 0);
+    const dayBefore = new Date(dayOf.getTime() - 24 * 3600e3);
+    const alarm = (when, text) => ["BEGIN:VALARM", "ACTION:DISPLAY", `TRIGGER;VALUE=DATE-TIME:${st(when)}`, `DESCRIPTION:${ix(text)}`, "END:VALARM"];
     const ics = [
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Nikkah Invitation//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
       "BEGIN:VEVENT",
       `UID:nikkah-${st(start)}@invitation`, `DTSTAMP:${st(new Date())}`,
       `DTSTART:${st(start)}`, `DTEND:${st(end)}`,
       `SUMMARY:${ix(title)}`, `LOCATION:${ix(cal.location)}`, `DESCRIPTION:${ix(desc)}`,
-      "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-P1D", `DESCRIPTION:${ix("Tomorrow: " + title + " (" + line + ")")}`, "END:VALARM",
+      ...alarm(dayBefore, "Tomorrow: " + title + " (" + line + ")"),
+      ...alarm(dayOf, "Today: " + title + " (" + line + ")"),
       "END:VEVENT", "END:VCALENDAR", ""
     ].map(fold).join("\r\n");
-    const a = document.createElement("a");
-    a.className = "sd-ics";
-    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-    a.download = "nikkah.ics";
-    a.innerHTML = `${bellIcon}<span>${esc(T("reminderLabel", "Apple / Outlook calendar (reminds you a day before)"))}</span>`;
-    box.appendChild(a);
+    btn.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    btn.removeAttribute("target"); btn.download = "nikkah.ics";
   }
   buildActions();
 

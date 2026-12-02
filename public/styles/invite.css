@@ -438,3 +438,7 @@ body { background: radial-gradient(ellipse at 50% 30%, #f9f4e9, #cbb798 85%) fix
 /* silver satin bow with longer tails: taller frames, and band halves in the same silver */
 .bow { aspect-ratio: 900 / 820; }
 .band-half { background-image: url(../assets/bow/ribbon.webp?v=2); }
+
+/* closing line at the very end of the page */
+.end-sec { background: var(--paper); text-align: center; padding: calc(var(--u) * 10) calc(var(--u) * 7.5) calc(var(--u) * 16 + env(safe-area-inset-bottom, 0px)); }
+.end-sec .foot { margin-top: 0; }

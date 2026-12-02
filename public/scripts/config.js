@@ -29,8 +29,8 @@ window.INVITE = {
   dayNum: "22",
   year: "2026",
   saveDateLine: "Nikkah at 1:00 PM · JFC Arena Hall",
-  calendarLabel: "Add to Google Calendar",
-  reminderLabel: "Apple / Outlook calendar (reminds you a day before)",
+  calendarLabel: "Save the Date",
+  reminderTime: "11:00",          // calendar reminders (Apple): this time the day before and on the day
   venue: "JFC Arena Hall",
   place: "Sector E, DHA Phase II, Islamabad",
 

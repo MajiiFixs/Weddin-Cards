@@ -32,13 +32,10 @@
 <link rel="preload" as="image" href="assets/envelope/ivory-envelope-flap.webp">
 <link rel="preload" as="image" href="assets/envelope/seal.webp?v=2">
 
-
-
-
-<link rel="stylesheet" href="styles/invite.css?v=20261202i">
-<link rel="stylesheet" href="styles/sections/savedate.css?v=2">
-<link rel="stylesheet" href="styles/sections/day.css?v=2">
-<link rel="stylesheet" href="styles/sections/location.css?v=2">
+<link rel="stylesheet" href="styles/invite.css?v=20261202j">
+<link rel="stylesheet" href="styles/sections/savedate.css?v=3">
+<link rel="stylesheet" href="styles/sections/day.css?v=3">
+<link rel="stylesheet" href="styles/sections/location.css?v=3">
 </head>
 <body class="locked">
 <div id="app">
@@ -63,45 +60,24 @@
       <div class="scroll-hint" aria-hidden="true"><span class="sh-text">Scroll down</span><span class="sh-line"><i></i></span></div>
     </section>
 
-    <!-- 2. save the date: pull the tassel to unroll the date (built by scripts/sections/savedate.js) -->
-    <!-- SAVEDATE:START -->
-    <section id="savedate" class="sd-sec" aria-label="Save the date">
-      <div class="sd-mount" id="sdMount"></div>
-      <div class="sd-after" id="sdAfter">
-        <div class="sd-after-in">
-          <div class="cd-block" id="countdown">
-            <h2 class="cd-title" data-k="countdownTitle"></h2>
-            <div class="ticket">
-              <div class="cd-cell"><b id="cd-d">0</b><i>Days</i></div>
-              <div class="cd-cell"><b id="cd-h">0</b><i>Hours</i></div>
-              <div class="cd-cell"><b id="cd-m">0</b><i>Minutes</i></div>
-              <div class="cd-cell"><b id="cd-s">0</b><i>Seconds</i></div>
-            </div>
-            <p class="cd-soon" data-k="seeYouSoon"></p>
-          </div>
-          <div class="sd-actions" id="sdActions"></div>
+    <!-- 2. countdown (the dark gold band right after the card) -->
+    <section id="countdown" class="cd-sec reveal">
+        <h2 class="cd-title" data-k="countdownTitle"></h2>
+        <div class="ticket">
+          <div class="cd-cell"><b id="cd-d">0</b><i>Days</i></div>
+          <div class="cd-cell"><b id="cd-h">0</b><i>Hours</i></div>
+          <div class="cd-cell"><b id="cd-m">0</b><i>Minutes</i></div>
+          <div class="cd-cell"><b id="cd-s">0</b><i>Seconds</i></div>
         </div>
-      </div>
+        <p class="cd-soon" data-k="seeYouSoon"></p>
     </section>
-    <!-- SAVEDATE:END -->
 
     <!-- 3. the day: order of the day, between embossed drapes (built by scripts/sections/day.js) -->
     <!-- DAY:START -->
     <section id="day" class="day-sec"><div class="day-mount" id="dayMount"></div></section>
     <!-- DAY:END -->
 
-    <!-- 4. scratch to reveal -->
-    <section id="pearl" class="pearl-sec">
-      <svg class="pearl-frame" id="pearlFrame" aria-hidden="true"></svg>
-      <div class="pearl-inner">
-        <div class="cameo reveal">
-          <img id="photo" alt="Two hands joined by a red thread, framed by sage leaves on ivory paper">
-          <canvas id="scratch"></canvas>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. location -->
+    <!-- 4. location -->
     <!-- LOCATION:START -->
     <section id="location" class="loc-sec">
       <h2 class="loc-title reveal" data-k="locationTitle"></h2>
@@ -275,10 +251,35 @@
           <span class="loc-copy-label" id="copyLabel">Copy address</span>
         </button>
       </div>
-      <p class="foot reveal" data-k="footer"></p>
       <p class="loc-toast" id="locToast" role="status" aria-live="polite"></p>
     </section>
     <!-- LOCATION:END -->
+
+    <!-- 5. scratch to reveal -->
+    <section id="pearl" class="pearl-sec">
+      <svg class="pearl-frame" id="pearlFrame" aria-hidden="true"></svg>
+      <div class="pearl-inner">
+        <div class="cameo reveal">
+          <img id="photo" alt="Two hands joined by a red thread, framed by sage leaves on ivory paper">
+          <canvas id="scratch"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. save the date: pull the tassel to unroll the date (built by scripts/sections/savedate.js) -->
+    <!-- SAVEDATE:START -->
+    <section id="savedate" class="sd-sec" aria-label="Save the date">
+      <div class="sd-mount" id="sdMount"></div>
+      <div class="sd-after" id="sdAfter">
+        <div class="sd-after-in">
+          <div class="sd-actions" id="sdActions"></div>
+        </div>
+      </div>
+    </section>
+    <!-- SAVEDATE:END -->
+
+    <!-- 7. closing line -->
+    <section class="end-sec"><p class="foot reveal" data-k="footer"></p></section>
   </main>
 
   <!-- ================= opening sequence (on top until it finishes) ================= -->
@@ -309,14 +310,11 @@
   </div>
 </div>
 
-
-
-
-<script src="scripts/config.js?v=20261202d"></script>
+<script src="scripts/config.js?v=20261202e"></script>
 <script src="scripts/invite.js?v=20261202l"></script>
-<script src="scripts/sections/savedate.js?v=2"></script>
-<script src="scripts/sections/day.js?v=2"></script>
-<script src="scripts/sections/location.js?v=2"></script>
+<script src="scripts/sections/savedate.js?v=3"></script>
+<script src="scripts/sections/day.js?v=3"></script>
+<script src="scripts/sections/location.js?v=3"></script>
 <script src="scripts/install.js"></script>
 </body>
 </html>
