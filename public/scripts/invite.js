@@ -373,8 +373,7 @@
     window.scrollTo(0, 0);
     op.classList.add("gone");
   }
-  $("#seal").addEventListener("click", openInvitation);
-  $("#envBox").addEventListener("click", openInvitation);
+  seal.addEventListener("click", openInvitation);
 
   // ---------- countdown ----------
   const target = new Date(C.countdownTo || "2026-12-22T13:00:00+05:00").getTime();
@@ -502,48 +501,20 @@
   cv.addEventListener("pointermove", e => { if (down) scratchAt(e); });
   ["pointerup", "pointercancel", "pointerleave"].forEach(ev => cv.addEventListener(ev, () => { down = false; }));
 
-  // ---------- add to calendar (.ics download) ----------
-  function pad(n) { return String(n).padStart(2, "0"); }
-  function toICSDate(d) {
-    return `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`;
+  // Open an editable event; guests choose their notification before saving.
+  const eventStart = new Date(C.countdownTo);
+  const eventEnd = new Date(eventStart.getTime() + 3 * 60 * 60 * 1000);
+  const utcStamp = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  if (Number.isFinite(eventStart.getTime())) {
+    const query = new URLSearchParams({
+      action: "TEMPLATE",
+      text: `Nikkah of ${C.name1} & ${C.name2}`,
+      dates: `${utcStamp(eventStart)}/${utcStamp(eventEnd)}`,
+      ctz: "Asia/Karachi",
+      location: [C.venue, C.place].filter(Boolean).join(", ")
+    });
+    $("#addCalBtn").href = `https://calendar.google.com/calendar/render?${query}`;
   }
-  function downloadCalendar() {
-    const start = new Date(C.countdownTo || "2026-12-22T13:00:00+05:00");
-    const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);   // 3-hour event
-    const venue = [C.venue, C.place].filter(Boolean).join(", ");
-    const ics = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//Nikkah Invitation//EN",
-      "CALSCALE:GREGORIAN",
-      "BEGIN:VEVENT",
-      `UID:nikkah-${start.getTime()}@nikkah-invitation`,
-      `DTSTAMP:${toICSDate(new Date())}`,
-      `DTSTART:${toICSDate(start)}`,
-      `DTEND:${toICSDate(end)}`,
-      `SUMMARY:Nikkah of ${C.name1} & ${C.name2}`,
-      `DESCRIPTION:Nikkah ceremony of ${C.name1} and ${C.name2}.`,
-      `LOCATION:${venue}`,
-      "BEGIN:VALARM",
-      "TRIGGER:-PT24H",
-      "ACTION:DISPLAY",
-      "DESCRIPTION:Nikkah ceremony reminder",
-      "END:VALARM",
-      "END:VEVENT",
-      "END:VCALENDAR"
-    ].join("\r\n");
-    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "nikkah-invitation.ics";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-  const calBtn = $("#addCalBtn");
-  if (calBtn) calBtn.addEventListener("click", downloadCalendar);
 
   // ---------- scroll reveals ----------
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 });
