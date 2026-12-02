@@ -343,14 +343,14 @@ body.scrolled .scroll-hint { opacity: 0 !important; transform: translateY(8px) !
 
 /* phone held sideways (very short window): fitting the card to the height would make it tiny,
    so use a readable column and let the page scroll instead */
-@media (orientation: landscape) and (max-height: 520px) { :root { --col: min(100vw, 400px); } .card-sec { height: var(--ah); } }
+@media (orientation: landscape) and (max-height: 520px) { :root { --col: min(100vw, 400px); --aw: min(var(--col), calc(var(--view-h) * 900 / 1950)); } .card-sec { height: var(--ah); } }   /* sideways: the whole envelope and card fit, as before */
 /* phones: the invitation always fills the full width (close-up, like the video) */
 @media (max-width: 520px) and (orientation: portrait) { :root { --col: 100vw; } }
 @media (pointer: coarse) and (orientation: portrait) and (max-width: 767px) { :root { --col: 100vw; } }
 /* In landscape the envelope still fits fully (no cropping), centered on screen. */
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
   #opening { max-width: none; }
-  #envStage { --aw: min(100vw, calc(var(--view-h) * 900 / 1950)); }
+  #envStage, #wrapBox { --aw: min(100vw, calc(var(--view-h) * 900 / 1950)); }   /* the wrapped card matches the envelope sideways */
   .seal { width: min(37.8%, calc(var(--view-h) * .38)); }
   .tap-hint { top: min(calc(51.3% + var(--view-h) * .24 + 8px), calc(50% + var(--view-h) / 2 - env(safe-area-inset-bottom, 0px) - 42px)); }
 }
