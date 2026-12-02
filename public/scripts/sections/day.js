@@ -107,8 +107,6 @@
   tl.appendChild(list);
   inner.appendChild(tl);
 
-  var venue = C.venue ? el("p", "day-venue", C.venue) : null;
-  if (venue) inner.appendChild(venue);
   page.appendChild(inner);
   mount.appendChild(page);
 
