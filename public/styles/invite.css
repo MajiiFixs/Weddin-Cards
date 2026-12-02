@@ -439,39 +439,12 @@ body { background: radial-gradient(ellipse at 50% 30%, #f9f4e9, #cbb798 85%) fix
 .bow { aspect-ratio: 900 / 820; }
 .band-half { background-image: url(../assets/bow/ribbon.webp?v=2); }
 
-/* ============ closing page ============ */
-/* ivory paper framed top and bottom by the card's own embossed roses; the wax seal that opened the invitation closes it */
-.end-sec { position: relative; overflow: hidden; text-align: center; background: var(--paper);
-  min-height: min(var(--view-h), calc(var(--u) * 190));
-  display: flex; flex-direction: column; justify-content: center;
-  padding: calc(var(--u) * 30) calc(var(--u) * 9) calc(var(--u) * 30 + env(safe-area-inset-bottom, 0px)); }
-.end-flora { position: absolute; left: 0; right: 0; height: calc(var(--u) * 36); pointer-events: none;
-  background: url(../assets/card/ivory-card.webp) no-repeat; background-size: 100% auto; opacity: .9; }
-.end-flora.top { top: 0; background-position: center top;
-  -webkit-mask: linear-gradient(#000 35%, transparent); mask: linear-gradient(#000 35%, transparent); }
-.end-flora.bottom { bottom: 0; background-position: center bottom;
-  -webkit-mask: linear-gradient(transparent, #000 65%); mask: linear-gradient(transparent, #000 65%); }
-.end-inner { position: relative; display: flex; flex-direction: column; align-items: center; }
-.end-seal { width: calc(var(--u) * 21); aspect-ratio: 600 / 720; margin-bottom: calc(var(--u) * 4);
-  background: url(../assets/envelope/seal.webp?v=2) center / 100% 100% no-repeat;
-  filter: saturate(1.4) contrast(1.05) drop-shadow(0 2px 3px rgba(60,40,15,.35)) drop-shadow(0 8px 14px rgba(60,40,15,.22)); }
-.end-seal.in { animation: endSeal 4.5s ease-in-out 1.2s infinite; }
-@keyframes endSeal { 0%, 100% { filter: saturate(1.4) contrast(1.05) drop-shadow(0 2px 3px rgba(60,40,15,.35)) drop-shadow(0 8px 14px rgba(60,40,15,.22)); }
-  50% { filter: saturate(1.6) contrast(1.06) brightness(1.06) drop-shadow(0 2px 3px rgba(60,40,15,.35)) drop-shadow(0 8px 14px rgba(60,40,15,.22)) drop-shadow(0 0 16px rgba(226,178,96,.45)); } }
-.end-see { font-family: "Alex Brush", "Pinyon Script", cursive; font-size: calc(var(--u) * 15); line-height: 1.05; color: #4a331c; }
-.end-date { margin-top: calc(var(--u) * 3.2); font-family: "Jost", sans-serif; font-weight: 400; font-size: calc(var(--u) * 3); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); padding-left: .3em; }
-.end-place { margin-top: calc(var(--u) * 1.6); font-size: calc(var(--u) * 3.6); font-style: italic; color: #5a4630; }
-.end-rule { display: flex; align-items: center; gap: calc(var(--u) * 2.4); width: 46%; margin: calc(var(--u) * 6) 0 calc(var(--u) * 4.5); }
-.end-rule::before, .end-rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(107,82,48,.55)); }
-.end-rule::after { background: linear-gradient(90deg, rgba(107,82,48,.55), transparent); }
-.end-rule i { width: calc(var(--u) * 1.6); height: calc(var(--u) * 1.6); rotate: 45deg; border: 1px solid #8a6c42; }
-.end-sec .foot { margin-top: 0; max-width: 88%; }
-.end-names { margin-top: calc(var(--u) * 6); font-size: calc(var(--u) * 4.4); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); padding-left: .16em; }
-.end-host { margin-top: calc(var(--u) * 1.8); font-size: calc(var(--u) * 3.3); font-style: italic; color: #6a5638; }
-/* the lines arrive one after another */
-.end-inner .reveal:nth-child(2) { transition-delay: .12s; } .end-inner .reveal:nth-child(3) { transition-delay: .24s; }
-.end-inner .reveal:nth-child(4) { transition-delay: .32s; } .end-inner .reveal:nth-child(5) { transition-delay: .42s; }
-.end-inner .reveal:nth-child(6) { transition-delay: .52s; } .end-inner .reveal:nth-child(7) { transition-delay: .66s; }
-.end-inner .reveal:nth-child(8) { transition-delay: .76s; }
-.end-seal.reveal { transform: translateY(14px) scale(.9); } .end-seal.reveal.in { transform: none; }
-@media (prefers-reduced-motion: reduce) { .end-seal.in { animation: none; } }
+/* ============ closing note ============ */
+/* the exit is quiet: a small gold rule and one line */
+.end-sec { background: var(--paper); text-align: center; padding: calc(var(--u) * 14) calc(var(--u) * 10) calc(var(--u) * 18 + env(safe-area-inset-bottom, 0px)); }
+.end-rule { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 2.4); width: 34%; margin: 0 auto calc(var(--u) * 5); }
+.end-rule::before, .end-rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(107,82,48,.5)); }
+.end-rule::after { background: linear-gradient(90deg, rgba(107,82,48,.5), transparent); }
+.end-rule i { width: calc(var(--u) * 1.4); height: calc(var(--u) * 1.4); rotate: 45deg; border: 1px solid #8a6c42; }
+.end-note { font-family: "Alex Brush", "Pinyon Script", cursive; font-size: calc(var(--u) * 6.4); line-height: 1.35; color: #4a331c; text-wrap: balance; }
+.end-note.reveal { transition-delay: .15s; }
