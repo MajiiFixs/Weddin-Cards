@@ -15,7 +15,7 @@
   --u: calc(var(--col) / 100);
   /* the artwork (envelope, fabric, card) is always drawn at its true 900:1950 proportions and never stretched:
      sized to FIT the screen (both width and height) so the whole envelope is visible without cropping edges */
-  --aw: min(var(--col), calc(var(--view-h) * 900 / 1950));
+  --aw: max(var(--col), calc(var(--view-h) * 900 / 1950));   /* COVER the column: the design runs edge to edge (a sliver of the top/bottom is trimmed instead of side strips) */
   --ah: calc(var(--aw) * 1950 / 900);                 /* 1% of the invitation width (phone width, max 480px) */
   --ink: #4a3b47;
   --ink-soft: #6c5c69;
