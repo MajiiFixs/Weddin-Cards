@@ -35,7 +35,7 @@
 
 
 
-<link rel="stylesheet" href="styles/invite.css?v=20261202e">
+<link rel="stylesheet" href="styles/invite.css?v=20261202h">
 </head>
 <body class="locked">
 <div id="app">
@@ -75,15 +75,17 @@
     <!-- 3. scratch to reveal -->
     <section id="pearl" class="pearl-sec">
       <svg class="pearl-frame" id="pearlFrame" aria-hidden="true"></svg>
-      <div class="cameo reveal">
-        <img id="photo" alt="Two hands joined by a red thread, framed by sage leaves on ivory paper">
-        <canvas id="scratch"></canvas>
-      </div>
-      <div class="save-date" id="saveDate" aria-hidden="true">
-        <p class="sd-title">Save the Date</p>
-        <p class="sd-date" data-k="dateText"></p>
-        <p class="sd-venue" data-k="venue"></p>
-        <button class="sd-btn" id="addCalBtn" type="button">Add to Calendar</button>
+      <div class="pearl-inner">
+        <div class="cameo reveal">
+          <img id="photo" alt="Two hands joined by a red thread, framed by sage leaves on ivory paper">
+          <canvas id="scratch"></canvas>
+        </div>
+        <div class="pearl-drawer"><div class="pearl-caption">
+        <div class="save-date" id="saveDate" aria-hidden="true">
+          <p class="sd-title">Save the Date</p>
+          <button class="sd-btn" id="addCalBtn" type="button">Add to Calendar</button>
+        </div>
+        </div></div>
       </div>
     </section>
 
