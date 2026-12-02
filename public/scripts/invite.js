@@ -369,6 +369,7 @@
     body.classList.remove("locked"); document.documentElement.classList.remove("locked");
     window.scrollTo(0, 0);
     op.classList.add("gone");
+    scheduleNudge();
   }
   seal.addEventListener("click", openInvitation);
   $("#envBox").addEventListener("click", () => {
@@ -519,8 +520,25 @@
     const btn = $("#addCalBtn"); if (btn) btn.href = window.INVITE_CAL.google;
   }
 
+  // ---------- if the guest just sits on the card, the page gently peeks down (and back) so they know to scroll ----------
+  let nudging = false, userMoved = false;
+  ["touchstart", "wheel", "keydown", "mousedown"].forEach(ev => window.addEventListener(ev, () => { if (!nudging) userMoved = true; }, { passive: true }));
+  function peek() {
+    if (userMoved || body.classList.contains("scrolled") || matchMedia("(prefers-reduced-motion: reduce)").matches) return Promise.resolve(false);
+    nudging = true;
+    const dist = Math.min(window.innerHeight * 0.22, 190), y0 = window.scrollY;
+    const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    const glide = (from, to, ms) => animate(ms, t => { if (!userMoved) window.scrollTo(0, from + (to - from) * ease(t)); });
+    return glide(y0, y0 + dist, 750).then(() => wait(650)).then(() => userMoved ? null : glide(y0 + dist, y0, 650))
+      .then(() => { nudging = false; return true; });
+  }
+  function scheduleNudge() {
+    userMoved = false;                       // the tap on the seal does not count; only what they do on the card
+    setTimeout(() => peek().then(done => { if (done) setTimeout(peek, 8000); }), 6000);
+  }
+
   // ---------- the scroll cue on the card leaves once the guest starts scrolling ----------
-  const onScroll = () => { if (window.scrollY > 40) { body.classList.add("scrolled"); window.removeEventListener("scroll", onScroll); } };
+  const onScroll = () => { if (nudging) return; if (window.scrollY > 40) { body.classList.add("scrolled"); window.removeEventListener("scroll", onScroll); } };
   window.addEventListener("scroll", onScroll, { passive: true });
 
   // ---------- scroll reveals ----------
