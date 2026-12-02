@@ -33,16 +33,16 @@
   // ---------- fullscreen / browser-bar / edge-swipe suppression ----------
   // Hide the mobile address bar by nudging the scroll position after load.
   if (window.scrollTo) setTimeout(() => window.scrollTo(0, 1), 300);
-  // Try to enter fullscreen on the first user gesture (best-effort; silently ignored where unsupported).
-  const tryFullscreen = () => {
-    if (!document.fullscreenElement && document.fullscreenEnabled) {
-      document.documentElement.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+  async function enterFullscreen() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
+    const root = document.documentElement;
+    try {
+      if (root.requestFullscreen) await root.requestFullscreen({ navigationUI: "hide" });
+      else if (root.webkitRequestFullscreen) await root.webkitRequestFullscreen();
+    } catch {
+      // Some in-app browsers deny fullscreen. A later tap can try again.
     }
-    document.removeEventListener("pointerdown", tryFullscreen);
-    document.removeEventListener("touchstart", tryFullscreen);
-  };
-  document.addEventListener("pointerdown", tryFullscreen, { once: true });
-  document.addEventListener("touchstart", tryFullscreen, { once: true });
+  }
   // Block horizontal overscroll gestures that can trigger the OS "swipe to exit" hint.
   let touchStartX = 0, touchStartY = 0;
   document.addEventListener("touchstart", e => {
@@ -341,10 +341,7 @@
     if (tapHint) tapHint.classList.remove("visible");
     startMusic();
     // Normal tabs require a user gesture. Do not delay the opening if fullscreen is denied.
-    if (matchMedia("(pointer: coarse) and (display-mode: browser)").matches &&
-        document.fullscreenEnabled && !document.fullscreenElement) {
-      document.documentElement.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
-    }
+    if (matchMedia("(pointer: coarse) and (display-mode: browser)").matches) enterFullscreen();
     op.classList.add("open"); body.classList.add("opened");
     await wait(220);                           // (in the video the flap starts a beat after the tap)
     const lift = liftFlap().then(() => { flap.style.visibility = seal.style.visibility = "hidden"; });
@@ -374,6 +371,9 @@
     op.classList.add("gone");
   }
   seal.addEventListener("click", openInvitation);
+  $("#envBox").addEventListener("click", () => {
+    if (!started) enterFullscreen();
+  });
 
   // ---------- countdown ----------
   const target = new Date(C.countdownTo || "2026-12-22T13:00:00+05:00").getTime();
