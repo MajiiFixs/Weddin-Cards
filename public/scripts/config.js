@@ -14,9 +14,23 @@ window.INVITE = {
   brideParent: "D/O Minhaj Ahmed",
   dateText: "22.12.2026",
   schedule: [
-    { label: "Nikkah", time: "1:00 PM" },
-    { label: "Lunch", time: "2:00 PM" }
+    { label: "Nikkah", time: "1:00 PM", note: "The marriage ceremony" },
+    { label: "Lunch", time: "2:00 PM", note: "Please stay and dine with us" }
   ],
+  // "The Day" page (order of the day, built from the schedule above)
+  dayTitle: "The Day",
+  daySub: "A day to celebrate, from the Nikkah to lunch together",
+  // the save-the-date page (pull the tassel to unroll the date)
+  saveDateKicker: "Save the Date",
+  saveDateTitle: "Pull to Reveal",
+  saveDateHint: "Drag the tassel down",
+  dayName: "Tuesday",
+  monthName: "December",
+  dayNum: "22",
+  year: "2026",
+  saveDateLine: "Nikkah at 1:00 PM · JFC Arena Hall",
+  calendarLabel: "Add to Google Calendar",
+  reminderLabel: "Apple / Outlook calendar (reminds you a day before)",
   venue: "JFC Arena Hall",
   place: "Sector E, DHA Phase II, Islamabad",
 
@@ -37,6 +51,8 @@ window.INVITE = {
   ],
   mapsDestination: "JFC Arena Hall, Jacaranda Family Club, Sector E, DHA Phase II, Islamabad, Pakistan",
   directionsLabel: "Get directions",
+  copyAddressLabel: "Copy address",
+  address: "JFC Arena Hall, Jacaranda Family Club, Sector E, DHA Phase II, Islamabad",
 
   // footer
   footer: "Kindly grace the occasion with your presence."

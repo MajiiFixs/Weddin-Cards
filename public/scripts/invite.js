@@ -513,8 +513,15 @@
       ctz: "Asia/Karachi",
       location: [C.venue, C.place].filter(Boolean).join(", ")
     });
-    $("#addCalBtn").href = `https://calendar.google.com/calendar/render?${query}`;
+    // shared with the save-the-date section (scripts/sections/savedate.js), which draws the buttons
+    window.INVITE_CAL = { google: `https://calendar.google.com/calendar/render?${query}`, start: eventStart, end: eventEnd,
+      title: query.get("text"), location: query.get("location") };
+    const btn = $("#addCalBtn"); if (btn) btn.href = window.INVITE_CAL.google;
   }
+
+  // ---------- the scroll cue on the card leaves once the guest starts scrolling ----------
+  const onScroll = () => { if (window.scrollY > 40) { body.classList.add("scrolled"); window.removeEventListener("scroll", onScroll); } };
+  window.addEventListener("scroll", onScroll, { passive: true });
 
   // ---------- scroll reveals ----------
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 });

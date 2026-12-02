@@ -99,7 +99,23 @@ body.revealed .c-line:nth-child(8) { transition-delay: .24s; }
 .c-sched-time { font-variant-numeric: lining-nums tabular-nums; }
 .c-sched-dots { flex: 1; min-width: calc(var(--u) * 3); height: calc(var(--u) * .8); background: radial-gradient(circle, #7a5c37 38%, transparent 45%) repeat-x 0 center / calc(var(--u) * 1.65) calc(var(--u) * .8); transform: translateY(calc(var(--u) * -.15)); }
 
-.scroll-hint { display: none; }           /* the reference card has no scroll arrow */
+/* a quiet cue to scroll on, once the wording has settled; it leaves as soon as the guest scrolls */
+.scroll-hint { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + var(--u) * 3.2); translate: -50% 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 1.4); pointer-events: none;
+  opacity: 0; transform: translateY(8px); transition: opacity 1s ease, transform 1s ease; }
+body.revealed .scroll-hint { opacity: 1; transform: none; transition-delay: 2.6s; }
+body.scrolled .scroll-hint { opacity: 0 !important; transform: translateY(8px) !important; transition-delay: 0s !important; transition-duration: .5s; }
+.sh-text { font-family: "Jost", sans-serif; font-weight: 400; font-size: clamp(9px, calc(var(--u) * 2.3), 12px); letter-spacing: .34em; text-transform: uppercase;
+  color: #6b5230; padding: .55em 1.1em .5em 1.45em; border-radius: 99px; background: rgba(247,240,227,.78); border: 1px solid rgba(150,118,72,.35);
+  box-shadow: 0 2px 8px rgba(80,58,30,.12); }
+.sh-line { position: relative; width: 1px; height: calc(var(--u) * 7); background: linear-gradient(rgba(107,82,48,.15), rgba(107,82,48,.55)); overflow: hidden; }
+.sh-line i { position: absolute; left: -1.5px; width: 4px; height: 30%; border-radius: 2px; background: #8a6c42; animation: shDrop 1.9s cubic-bezier(.5,0,.3,1) infinite; }
+.sh-line::after { content: ""; position: absolute; }
+.scroll-hint::after { content: ""; width: calc(var(--u) * 1.8); height: calc(var(--u) * 1.8); margin-top: calc(var(--u) * -2.2);
+  border-right: 1.5px solid #8a6c42; border-bottom: 1.5px solid #8a6c42; rotate: 45deg; animation: shNudge 1.9s ease-in-out infinite; }
+@keyframes shDrop { 0% { top: -30%; opacity: 0; } 25% { opacity: 1; } 100% { top: 100%; opacity: .2; } }
+@keyframes shNudge { 0%, 100% { translate: 0 0; opacity: .6; } 50% { translate: 0 4px; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sh-line i, .scroll-hint::after { animation: none; } }
 
 /* ============ 2. countdown ============ */
 .cd-sec {
