@@ -144,7 +144,7 @@
 @keyframes sdPill { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
 
 /* petals and gold leaf */
-.sd-petals { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
+.sd-confetti { position: absolute; left: 0; top: 0; width: 100%; height: 0; pointer-events: none; z-index: 6; }
 
 /* ---------- after the reveal: countdown + calendar ---------- */
 .sd-after { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
