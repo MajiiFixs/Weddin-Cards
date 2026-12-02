@@ -54,8 +54,13 @@ window.INVITE = {
   copyAddressLabel: "Copy address",
   address: "JFC Arena Hall, Jacaranda Family Club, Sector E, DHA Phase II, Islamabad",
 
-  // footer
-  footer: "Kindly grace the occasion with your presence."
+  // closing page
+  footer: "Kindly grace the occasion with your presence.",
+  endLine: "See you there",
+  endDate: "Tuesday · 22 December 2026",
+  endPlace: "JFC Arena Hall · Islamabad",
+  endNames: "Shaffan & Hanniya",
+  endWith: "With love and duas,"
 };
 
 window.BOW_DIR = "assets/bow";

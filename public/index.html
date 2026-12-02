@@ -32,7 +32,7 @@
 <link rel="preload" as="image" href="assets/envelope/ivory-envelope-flap.webp">
 <link rel="preload" as="image" href="assets/envelope/seal.webp?v=2">
 
-<link rel="stylesheet" href="styles/invite.css?v=20261202j">
+<link rel="stylesheet" href="styles/invite.css?v=20261202k">
 <link rel="stylesheet" href="styles/sections/savedate.css?v=3">
 <link rel="stylesheet" href="styles/sections/day.css?v=3">
 <link rel="stylesheet" href="styles/sections/location.css?v=3">
@@ -255,18 +255,8 @@
     </section>
     <!-- LOCATION:END -->
 
-    <!-- 5. scratch to reveal -->
-    <section id="pearl" class="pearl-sec">
-      <svg class="pearl-frame" id="pearlFrame" aria-hidden="true"></svg>
-      <div class="pearl-inner">
-        <div class="cameo reveal">
-          <img id="photo" alt="Two hands joined by a red thread, framed by sage leaves on ivory paper">
-          <canvas id="scratch"></canvas>
-        </div>
-      </div>
-    </section>
 
-    <!-- 6. save the date: pull the tassel to unroll the date (built by scripts/sections/savedate.js) -->
+    <!-- 5. save the date: pull the tassel to unroll the date (built by scripts/sections/savedate.js) -->
     <!-- SAVEDATE:START -->
     <section id="savedate" class="sd-sec" aria-label="Save the date">
       <div class="sd-mount" id="sdMount"></div>
@@ -278,8 +268,32 @@
     </section>
     <!-- SAVEDATE:END -->
 
-    <!-- 7. closing line -->
-    <section class="end-sec"><p class="foot reveal" data-k="footer"></p></section>
+    <!-- 6. scratch to reveal -->
+    <section id="pearl" class="pearl-sec">
+      <svg class="pearl-frame" id="pearlFrame" aria-hidden="true"></svg>
+      <div class="pearl-inner">
+        <div class="cameo reveal">
+          <img id="photo" alt="Two hands joined by a red thread, framed by sage leaves on ivory paper">
+          <canvas id="scratch"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. closing page: the seal that opened the card closes it -->
+    <section class="end-sec" aria-label="See you there">
+      <div class="end-flora top" aria-hidden="true"></div>
+      <div class="end-inner">
+        <div class="end-seal reveal" aria-hidden="true"></div>
+        <p class="end-see reveal" data-k="endLine"></p>
+        <p class="end-date reveal" data-k="endDate"></p>
+        <p class="end-place reveal" data-k="endPlace"></p>
+        <div class="end-rule reveal" aria-hidden="true"><i></i></div>
+        <p class="foot reveal" data-k="footer"></p>
+        <p class="end-names reveal" data-k="endNames"></p>
+        <p class="end-host reveal"><span data-k="endWith"></span> <span data-k="hostName"></span></p>
+      </div>
+      <div class="end-flora bottom" aria-hidden="true"></div>
+    </section>
   </main>
 
   <!-- ================= opening sequence (on top until it finishes) ================= -->
@@ -310,7 +324,7 @@
   </div>
 </div>
 
-<script src="scripts/config.js?v=20261202e"></script>
+<script src="scripts/config.js?v=20261202f"></script>
 <script src="scripts/invite.js?v=20261202l"></script>
 <script src="scripts/sections/savedate.js?v=3"></script>
 <script src="scripts/sections/day.js?v=3"></script>
