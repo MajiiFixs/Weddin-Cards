@@ -3,15 +3,16 @@
   --sd-p: calc(var(--u) * 84);              /* how far the paper unrolls (keep in step with PAPER_U in savedate.js) */
   --sd-gold: #6b5230;
   position: relative; text-align: center; color: var(--ink, #3d2c1a);
-  padding: calc(var(--u) * 13) calc(var(--u) * 4) calc(var(--u) * 12);
+  padding: calc(var(--u) * 24) calc(var(--u) * 4) calc(var(--u) * 12);
   background:
     radial-gradient(ellipse 70% 40% at 50% 30%, rgba(255,252,244,.75), transparent 70%),
-    linear-gradient(180deg, #eadcc4 0, var(--paper, #f7f0e3) calc(var(--u) * 22));
+    linear-gradient(180deg, #e6d6bd 0, var(--paper, #f7f0e3) calc(var(--u) * 30));
   overflow: hidden;
 }
-.sd-sec::before {   /* a fine gold rule where the card ends */
-  content: ""; position: absolute; left: 50%; top: calc(var(--u) * 5.2); translate: -50% 0;
-  width: calc(var(--u) * 22); height: 1px; background: linear-gradient(90deg, transparent, rgba(122,93,54,.55), transparent);
+.sd-sec::before {   /* the card's embossed roses carry on past the card and fade into the ivory paper (no hard seam) */
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--u) * 34); pointer-events: none;
+  background: url(../../assets/card/ivory-card.webp) center top / 100% auto no-repeat;
+  -webkit-mask: linear-gradient(#000 20%, transparent); mask: linear-gradient(#000 20%, transparent);
 }
 .sd-mount { position: relative; }
 

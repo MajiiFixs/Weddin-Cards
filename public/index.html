@@ -33,7 +33,7 @@
 <link rel="preload" as="image" href="assets/envelope/seal.webp?v=2">
 
 <link rel="stylesheet" href="styles/invite.css?v=20261202k">
-<link rel="stylesheet" href="styles/sections/savedate.css?v=3">
+<link rel="stylesheet" href="styles/sections/savedate.css?v=4">
 <link rel="stylesheet" href="styles/sections/day.css?v=3">
 <link rel="stylesheet" href="styles/sections/location.css?v=3">
 </head>
@@ -60,7 +60,19 @@
       <div class="scroll-hint" aria-hidden="true"><span class="sh-text">Scroll down</span><span class="sh-line"><i></i></span></div>
     </section>
 
-    <!-- 2. countdown (the dark gold band right after the card) -->
+    <!-- 2. save the date: pull the tassel to unroll the date (built by scripts/sections/savedate.js) -->
+    <!-- SAVEDATE:START -->
+    <section id="savedate" class="sd-sec" aria-label="Save the date">
+      <div class="sd-mount" id="sdMount"></div>
+      <div class="sd-after" id="sdAfter">
+        <div class="sd-after-in">
+          <div class="sd-actions" id="sdActions"></div>
+        </div>
+      </div>
+    </section>
+    <!-- SAVEDATE:END -->
+
+    <!-- 3. countdown to the date just revealed (dark gold band) -->
     <section id="countdown" class="cd-sec reveal">
         <h2 class="cd-title" data-k="countdownTitle"></h2>
         <div class="ticket">
@@ -72,12 +84,12 @@
         <p class="cd-soon" data-k="seeYouSoon"></p>
     </section>
 
-    <!-- 3. the day: order of the day, between embossed drapes (built by scripts/sections/day.js) -->
+    <!-- 4. the day: order of the day, between embossed drapes (built by scripts/sections/day.js) -->
     <!-- DAY:START -->
     <section id="day" class="day-sec"><div class="day-mount" id="dayMount"></div></section>
     <!-- DAY:END -->
 
-    <!-- 4. location -->
+    <!-- 5. location -->
     <!-- LOCATION:START -->
     <section id="location" class="loc-sec">
       <h2 class="loc-title reveal" data-k="locationTitle"></h2>
@@ -256,17 +268,6 @@
     <!-- LOCATION:END -->
 
 
-    <!-- 5. save the date: pull the tassel to unroll the date (built by scripts/sections/savedate.js) -->
-    <!-- SAVEDATE:START -->
-    <section id="savedate" class="sd-sec" aria-label="Save the date">
-      <div class="sd-mount" id="sdMount"></div>
-      <div class="sd-after" id="sdAfter">
-        <div class="sd-after-in">
-          <div class="sd-actions" id="sdActions"></div>
-        </div>
-      </div>
-    </section>
-    <!-- SAVEDATE:END -->
 
     <!-- 6. scratch to reveal -->
     <section id="pearl" class="pearl-sec">
