@@ -10,8 +10,8 @@ window.INVITE = {
   name1: "Muhammad Shaffan Ahsan",
   groomParent: "S/O Najeeb Ullah Khan",
   joiner: "&",
-  name2: "Hanniya Minhaj",
-  brideParent: "D/O Minhaj Ahmed",
+  name2: "Daughter of Minhaj Ahmed",
+  brideParent: "",
   dateText: "22.12.2026",
   schedule: [
     { label: "Nikkah", time: "1:00 PM", note: "The marriage ceremony" },
