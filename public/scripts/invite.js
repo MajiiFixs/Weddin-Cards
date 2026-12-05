@@ -87,35 +87,6 @@
       <g mask="url(#panelMask)"><rect width="900" height="1950" fill="url(#glow)"/><rect class="sheen-band" x="-450" width="1800" height="1950" fill="url(#sweep)"/></g></svg>`;
   })();
 
-  // ---------- countdown ticket shape (ivory label with scrolled ends and a small crest, as in the reference) ----------
-  (function ticketShape() {
-    const body = "M40 30 L232 30 C252 30 258 22 268 16 C279 10 290 8 300 8 C310 8 321 10 332 16 C342 22 348 30 368 30 L560 30 " +
-      "C571 30 581 27 585 36 C589 46 569 52 567 64 C565 76 581 84 589 90 C581 96 565 104 567 116 C569 128 589 134 585 144 C581 153 571 150 560 150 " +
-      "L368 150 C348 150 342 158 332 163 C321 169 310 171 300 171 C290 171 279 169 268 163 C258 158 252 150 232 150 L40 150 " +
-      "C29 150 19 153 15 144 C11 134 31 128 33 116 C35 104 19 96 11 90 C19 84 35 76 33 64 C31 52 11 46 15 36 C19 27 29 30 40 30 Z";
-    const curls = "M268 16 C262 10 252 12 254 19 C256 24 263 23 262 18 M332 16 C338 10 348 12 346 19 C344 24 337 23 338 18 " +
-      "M268 163 C262 169 252 167 254 160 C256 155 263 156 262 161 M332 163 C338 169 348 167 346 160 C344 155 337 156 338 161 " +
-      "M15 36 C9 30 2 36 7 41 C11 45 16 41 13 38 M585 36 C591 30 598 36 593 41 C589 45 584 41 587 38 " +
-      "M15 144 C9 150 2 144 7 139 C11 135 16 139 13 142 M585 144 C591 150 598 144 593 139 C589 135 584 139 587 142 " +
-      "M11 90 C5 86 3 94 8 95 M589 90 C595 86 597 94 592 95 M292 14 C296 10 304 10 308 14 M292 166 C296 170 304 170 308 166";
-    // stretch the body taller (the reference label is a deep panel with only a small crest)
-    const ty = y => y < 30 ? 17 - (30 - y) * 0.6 : y > 150 ? 183 + (y - 150) * 0.6 : 17 + (y - 30) * 1.383;
-    const tall = p => p.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (m, x, y) => `${x} ${ty(+y).toFixed(1)}`);
-    const B = tall(body), K = tall(curls);
-    const crest = "M276 19 C268 7 252 9 250 16 C248 23 257 25 259 19 M324 19 C332 7 348 9 350 16 C352 23 343 25 341 19 " +
-      "M286 14 C290 5 310 5 314 14 M296 9 C298 4 302 4 304 9 M244 23 C236 23 230 20 226 16 M356 23 C364 23 370 20 374 16";
-    const crestB = crest.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (m, x, y) => `${x} ${200 - +y}`);
-    const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'>` +
-      `<defs><linearGradient id='p' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#f8f6f8'/><stop offset='.55' stop-color='#f0edf0'/><stop offset='1' stop-color='#e2dde3'/></linearGradient>` +
-      `<linearGradient id='m' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8d8591'/><stop offset='.5' stop-color='#4f4854'/><stop offset='1' stop-color='#7a727e'/></linearGradient></defs>` +
-      `<path d='${B}' fill='url(#p)' stroke='url(#m)' stroke-width='10' stroke-linejoin='round'/>` +
-      `<path d='${B}' fill='none' stroke='#d9d3dc' stroke-width='1.4' transform='translate(300 100) scale(.985 .955) translate(-300 -100)'/>` +
-      `<path d='${B}' fill='none' stroke='#8a828e' stroke-width='1.2' transform='translate(300 100) scale(.955 .87) translate(-300 -100)'/>` +
-      `<g fill='none' stroke='#4f4854' stroke-width='4.2' stroke-linecap='round'><path d='${K}'/><path d='${tall(crest)}'/><path d='${tall(crestB)}'/></g>` +
-      `<g fill='none' stroke='#cfc8d2' stroke-width='1' stroke-linecap='round' transform='translate(-.8 -1)'><path d='${K}'/><path d='${tall(crest)}'/><path d='${tall(crestB)}'/></g></svg>`;
-    $(".ticket").style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-  })();
-
   // ---------- music ----------
   const AudioEngine = window.AudioContext || window.webkitAudioContext;
   const melody = [293.66, 440, 369.99, 440, 329.63, 493.88, 392, 493.88, 349.23, 440, 392, 329.63, 293.66, 369.99, 440, 369.99];
@@ -375,18 +346,6 @@
   $("#envBox").addEventListener("click", () => {
     if (!started) enterFullscreen();
   });
-
-  // ---------- countdown ----------
-  const target = new Date(C.countdownTo || "2026-12-22T13:00:00+05:00").getTime();
-  const cd = { d: $("#cd-d"), h: $("#cd-h"), m: $("#cd-m"), s: $("#cd-s") };
-  function tick() {
-    let t = Math.max(0, Math.floor((target - Date.now()) / 1000));
-    const d = Math.floor(t / 86400); t -= d * 86400;
-    const h = Math.floor(t / 3600); t -= h * 3600;
-    const m = Math.floor(t / 60); const s = t - m * 60;
-    cd.d.textContent = d; cd.h.textContent = h; cd.m.textContent = String(m).padStart(2, "0"); cd.s.textContent = String(s).padStart(2, "0");
-  }
-  tick(); setInterval(tick, 1000);
 
   // ---------- pearl frame: a square string of glass-clear seed pearls on the shell; a large pearl at each corner, and along
   //            each side three larger pieces (cut crystals and six-petal flowers) with four seed pearls between them ----------
